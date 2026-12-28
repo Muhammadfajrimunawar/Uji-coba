@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Infotrink</title>
-<meta name="description" content="INFOTRINK — satu wadah untuk perjalanan gagasan dan berbagai karya. Menghimpun informasi dan dokumentasi di beragam bidang, dirangkum dari awal mula hingga pengembangannya.">
+<title>Mengenal INFOTRINK — Infotrink</title>
+<meta name="description" content="Mengenal INFOTRINK — identitas dasar, peran, dan ruang lingkup INFOTRINK sebagai wadah informasi dan dokumentasi perjalanan gagasan serta karya.">
 <meta name="theme-color" content="#81F6EF">
 <link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" sizes="any">
 <link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="32x32">
@@ -29,19 +29,54 @@
   --bg-grad:linear-gradient(180deg,#81F6EF 0%,#9CF4ED 22%,#B2FBF6 45%,#CFFCF6 68%,#E1FFFD 88%,#E8FEFC 100%);
 }
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:var(--font);background:var(--cyan);color:var(--teal-deep);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
-#container{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--bg-grad)}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--teal-deep);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow:hidden;
+}
+#container{
+  position:fixed;
+  inset:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-gutter:stable;
+  background:var(--bg-grad);
+}
 body.menu-locked #container{overflow:hidden}
-#wrapper{width:100%;position:relative;overflow:hidden;background:#0B3B3A}
-#content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
+#wrapper{
+  width:100%;
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:transparent;
+}
+#content{
+  position:absolute;
+  top:0;
+  left:0;
+  width:1280px;
+  min-height:100%;
+  transform-origin:top left;
+}
 
 /* Tombol Hamburger & Drawer Mobile (sembunyi di Desktop) */
 .mob-menu-toggle{display:none}
 .mob-drawer{display:none}
 
 /* ============ SLIDE / HEADER ============ */
-.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
+.slide{
+  position:relative;
+  width:1280px;
+  min-height:100vh;
+  height:auto;
+  overflow:hidden;
+  background:transparent;
+}
 .hero-dim{transition:opacity .35s ease}
 .slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
 
@@ -185,7 +220,23 @@ body.menu-locked #container{overflow:hidden}
   transition:opacity .18s ease var(--dc, 0s), transform .2s ease var(--dc, 0s), border-color .2s ease, box-shadow .2s ease;
   cursor:default;
 }
-.ov-status{color:#fff;cursor:default;user-select:none}
+.ov-card.is-current{
+  background:linear-gradient(145deg,#0B3B3A 0%,#0E5C58 100%);
+  border-color:var(--cyan);
+  box-shadow:0 8px 22px rgba(11,59,58,.2);
+}
+.ov-card.is-current .ov-num{
+  color:var(--cyan);
+  background:rgba(129,246,239,.16);
+}
+.ov-card.is-current .ov-title{
+  color:#fff;
+}
+.ov-card.is-current .ov-status{
+  background:var(--cyan);
+  color:var(--teal-deep);
+  opacity:1;
+}
 .ov-card:hover{
   transform:translateY(-3px) scale(1);
   box-shadow:0 10px 24px rgba(11,59,58,.13);
@@ -196,7 +247,7 @@ body.menu-locked #container{overflow:hidden}
 .ov-num{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.11);padding:3px 9px;border-radius:6px;letter-spacing:.6px}
 .ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);min-height:38px;line-height:1.38;margin-bottom:12px;display:flex;align-items:center;word-spacing:.14em;letter-spacing:.01em}
 .ov-title [translate="no"]{margin:0 2px}
-.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;opacity:.75}
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;opacity:.75;cursor:default;user-select:none}
 
 .ov-x{
   position:absolute;
@@ -251,10 +302,10 @@ body.menu-locked #container{overflow:hidden}
   body { overflow: auto !important; overflow-x: hidden !important; }
   body.mob-drawer-open { overflow: hidden !important; }
   #container { position: relative !important; inset: auto !important; height: auto !important; min-height: 100vh !important; overflow: visible !important; overflow-x: hidden !important; }
-  #wrapper { height: auto !important; overflow: visible !important; overflow-x: hidden !important; }
+  #wrapper { height: auto !important; min-height: 100vh !important; overflow: visible !important; overflow-x: hidden !important; background: transparent !important; }
   #content { position: relative !important; width: 100% !important; transform: none !important; zoom: 1 !important; }
 
-  .slide { width: 100% !important; height: auto !important; min-height: 100vh !important; padding: 16px 16px 32px !important; overflow: visible !important; }
+  .slide { width: 100% !important; height: auto !important; min-height: 100vh !important; padding: 16px 16px 32px !important; overflow: visible !important; background: transparent !important; }
 
   .site-header {
     position: relative !important;
@@ -444,7 +495,7 @@ body.menu-locked #container{overflow:hidden}
     text-align: left;
     cursor: pointer;
     overflow: hidden;
-    font-family: var(--font);
+    font-family:var(--font);
     box-shadow: 0 4px 12px rgba(11,59,58,.06);
     transition: transform .18s ease, box-shadow .18s ease;
   }
@@ -610,6 +661,22 @@ body.menu-locked #container{overflow:hidden}
     cursor: default;
     user-select: none;
   }
+  .mob-sub-item.is-current {
+    background: linear-gradient(135deg, #0B3B3A 0%, #0E5C58 100%);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+  .mob-sub-item.is-current .mob-sub-num {
+    background: rgba(129,246,239,.2);
+    color: var(--cyan);
+  }
+  .mob-sub-item.is-current .mob-sub-name {
+    color: #fff;
+  }
+  .mob-sub-item.is-current .mob-sub-go {
+    background: var(--cyan);
+    color: var(--teal-deep);
+  }
   .mob-sub-item-left {
     display: flex;
     align-items: center;
@@ -684,7 +751,7 @@ body.menu-locked #container{overflow:hidden}
             </a>
             <nav class="site-nav" aria-label="Navigasi utama">
               <a class="nav-link" href="#" data-nav="Beranda">Beranda</a>
-              <a class="nav-link" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
+              <a class="nav-link on" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
               <a class="nav-link" href="#" data-nav="Ruang Gagasan">Ruang Gagasan</a>
               <a class="nav-link" href="#" data-nav="Arah &amp; Inovasi">Arah &amp; Inovasi</a>
               <a class="nav-link" href="#" data-nav="Rekam Jejak">Rekam Jejak</a>
@@ -746,6 +813,9 @@ body.menu-locked #container{overflow:hidden}
 (function(){
 "use strict";
 
+var CURRENT_SECTION = "Tentang INFOTRINK";
+var CURRENT_PAGE = "Mengenal INFOTRINK";
+
 var $ = function(s,c){ return (c||document).querySelector(s); };
 var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
 function esc(s){
@@ -785,7 +855,7 @@ var SUB_MENUS = {
 
 var MOB_MENUS = [
   { key:"Beranda", label:"Beranda", meta:"Halaman Utama", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>' },
-  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' },
+  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"Halaman Aktif →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' },
   { key:"Ruang Gagasan", label:"Ruang Gagasan", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
   { key:"Arah & Inovasi", label:"Arah & Inovasi", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>' },
   { key:"Rekam Jejak", label:"Rekam Jejak", meta:"4 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
@@ -795,13 +865,6 @@ var MOB_MENUS = [
 var NAV_X = { "Tentang INFOTRINK":640, "Ruang Gagasan":775, "Arah & Inovasi":935, "Rekam Jejak":1075, "Media Digital":1175 };
 var OV_LEFT = 60;
 var OV_TOP = 124;
-var OV_ACCENTS = {
-  "Tentang INFOTRINK":["#0B6E6A","#0B3B3A"],
-  "Ruang Gagasan":["#0B6E6A","#0B3B3A"],
-  "Arah & Inovasi":["#0B6E6A","#0B3B3A"],
-  "Rekam Jejak":["#0B6E6A","#0B3B3A"],
-  "Media Digital":["#0B6E6A","#0B3B3A"]
-};
 
 var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0, layoutFrame:0 };
 
@@ -816,19 +879,19 @@ function renderOverlays(){
     var total = data.items.length;
     for(var i=0;i<total;i++){
       var itemTitle = data.items[i];
+      var isCurrent = (menu === CURRENT_SECTION && itemTitle === CURRENT_PAGE);
       var openDelay = (1.88 + i*0.05).toFixed(2);
       var closeDelay = ((total - 1 - i)*0.03).toFixed(2);
-      cards += '<div class="ov-card" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
+      cards += '<div class="ov-card'+(isCurrent ? ' is-current' : '')+'" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
         + '<div>'
         + '<div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
         + '<div class="ov-title">'+brand(itemTitle)+'</div>'
         + '</div>'
-        + '<span class="ov-status" aria-disabled="true">Tersedia di Arsip</span>'
+        + '<span class="ov-status" aria-disabled="true">'+(isCurrent ? 'Halaman Ini' : 'Tersedia di Arsip')+'</span>'
         + '</div>';
     }
     var xd = (1.88 + (total-1)*0.05 + 0.28).toFixed(2);
-    var acc = OV_ACCENTS[menu] || ["#0B6E6A","#0B3B3A"];
-    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s;--acc:'+acc[0]+';--acc2:'+acc[1]+'">'
+    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s">'
       + '<svg class="ov-svg" width="1280" height="720" aria-hidden="true">'
       + '<circle class="ov-dot-start" cx="'+x+'" cy="78" r="5"></circle>'
       + '<path class="ov-line" d="'+path+'" pathLength="1"></path>'
@@ -898,12 +961,13 @@ function showMobSubView(menuKey){
   var html = "";
   for(var i=0;i<data.items.length;i++){
     var itemTitle = data.items[i];
-    html += '<div class="mob-sub-item" aria-disabled="true">'
+    var isCurrent = (menuKey === CURRENT_SECTION && itemTitle === CURRENT_PAGE);
+    html += '<div class="mob-sub-item'+(isCurrent ? ' is-current' : '')+'" aria-disabled="true">'
       + '<span class="mob-sub-item-left">'
       + '<span class="mob-sub-num">'+String(i+1).padStart(2,"0")+'</span>'
       + '<span class="mob-sub-name">'+brand(itemTitle)+'</span>'
       + '</span>'
-      + '<span class="mob-sub-go">•</span>'
+      + '<span class="mob-sub-go">'+(isCurrent ? '✓' : '•')+'</span>'
       + '</div>';
   }
   if(subList) subList.innerHTML = html;
@@ -954,9 +1018,13 @@ function applyZoom(){
 }
 function measureContentHeight(){
   if(window.innerWidth <= 768) return;
-  var c = $("#content"); if(!c) return;
-  var h = Math.ceil(c.scrollHeight * state.scale);
-  if(h>0){ var w=$("#wrapper"); if(w) w.style.height = h+"px"; }
+  var c = $("#content");
+  var el = $("#container");
+  if(!c || !el) return;
+  var minH = Math.ceil(el.clientHeight);
+  var h = Math.max(Math.ceil(c.scrollHeight * state.scale), minH);
+  var w = $("#wrapper");
+  if(w) w.style.height = h + "px";
 }
 function setupAutoMeasure(){
   if(window.innerWidth <= 768 || !window.ResizeObserver || state.autoRO) return;
@@ -994,7 +1062,7 @@ function updateOverlayPositions(){
   $$(".overlay-menu", slide).forEach(function(ov){
     var key = ov.getAttribute("data-menu");
     var x = (state.navPositions[key]!=null) ? state.navPositions[key] : (NAV_X[key] || 910);
-    var path = ov.querySelector("path"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP);
+    var path = ov.querySelector(".ov-line"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP);
     var dot = ov.querySelector(".ov-dot-start"); if(dot) dot.setAttribute("cx", x);
   });
 }
@@ -1044,7 +1112,7 @@ function goBeranda(){
 function updateNavHighlight(){
   $$(".nav-link").forEach(function(l){
     var item = l.getAttribute("data-nav");
-    var on = state.activeMenu ? (state.activeMenu===item) : (item==="Beranda");
+    var on = state.activeMenu ? (state.activeMenu===item) : (item===CURRENT_SECTION);
     l.classList.toggle("on", on);
   });
 }
