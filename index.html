@@ -8,174 +8,66 @@
 <link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --teal-deep:#0B3B3A;
   --teal:#0B6E6A;
   --teal-soft:#5B7A78;
   --cyan:#81F6EF;
+  --gold:#D9B45B;
   --ink:#1F2937;
   --font:'Open Sans','Segoe UI',Tahoma,sans-serif;
-  --bg-grad:linear-gradient(180deg,#81F6EF 0%,#9CF4ED 24%,#CFFCF6 65%,#E8FEFC 100%);
+  --bg-grad:linear-gradient(180deg,#81F6EF 0%,#9CF4ED 22%,#B2FBF6 45%,#CFFCF6 68%,#E1FFFD 88%,#E8FEFC 100%);
 }
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%}
-body{
-  font-family:var(--font);
-  background:var(--bg-grad);
-  color:var(--teal-deep);
-  -webkit-font-smoothing:antialiased;
-  overflow:hidden;
-}
-body.menu-locked,body.mob-drawer-open{overflow:hidden}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--cyan);color:var(--teal-deep);-webkit-font-smoothing:antialiased;overflow:hidden}
+#container{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--bg-grad)}
+body.menu-locked #container{overflow:hidden}
+body.mob-drawer-open{overflow:hidden}
+#wrapper{width:100%;position:relative;overflow:hidden;background:#0B3B3A}
+#content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
 
-/* ============ STAGE / HEADER ============ */
-.stage-wrap{
-  position:relative;
-  width:100%;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  background:var(--bg-grad);
-  overflow:hidden;
-}
-.hero-dim{transition:opacity .35s ease;flex:1;display:flex;flex-direction:column}
-.stage-wrap.menu-open .hero-dim{opacity:.18;pointer-events:none}
+.mob-menu-toggle{display:none}
+.mob-drawer{display:none}
 
-.site-header{
-  position:relative;
-  z-index:30;
-  width:100%;
-  max-width:1280px;
-  margin:0 auto;
-  padding:28px 64px 0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-}
-.logo-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  padding:8px 22px 8px 10px;
-  background:rgba(255,255,255,.88);
-  backdrop-filter:blur(10px);
-  border-radius:999px;
-  box-shadow:0 4px 16px rgba(11,59,58,.12);
-  border:1px solid rgba(255,255,255,.7);
-  text-decoration:none;
-  cursor:pointer;
-  flex-shrink:0;
-  transition:transform .2s ease;
-}
-.logo-pill:hover{transform:translateY(-1px)}
-.logo-pill .icon{width:40px;height:40px;object-fit:contain}
-.logo-pill .text{width:122px;height:36px;object-fit:contain}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
+.hero-dim{transition:opacity .35s ease}
+.slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
 
-.site-nav{
-  display:flex;
-  align-items:center;
-  gap:22px;
-  padding:10px 24px;
-  background:rgba(255,255,255,.65);
-  backdrop-filter:blur(8px);
-  border-radius:999px;
-  box-shadow:0 4px 16px rgba(11,59,58,.10);
-}
-.nav-link{
-  font-size:13.5px;
-  font-weight:600;
-  color:var(--teal-deep);
-  text-decoration:none;
-  padding:4px 0;
-  border-bottom:2px solid transparent;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:color .2s,border-color .2s;
-}
+.site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10;gap:16px}
+.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer;flex-shrink:0}
+.logo-pill .icon{width:42px;height:42px;object-fit:contain}
+.logo-pill .text{width:125px;height:40px;object-fit:contain}
+.site-nav{display:flex;align-items:center;gap:24px;padding:10px 24px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
+.nav-link{font-size:13.5px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;transition:color .2s,border-color .2s;white-space:nowrap}
 .nav-link:hover{color:var(--teal)}
 .nav-link.on{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
 
-.hero-center{flex:1}
-
-/* ============ OVERLAY DAFTAR ISI (DESKTOP) ============ */
-.overlay-menu{
-  position:fixed;
-  inset:0;
-  visibility:hidden;
-  pointer-events:none;
-  z-index:25;
-  transition:visibility 0s linear 1.60s;
-}
-.overlay-menu.open{
-  visibility:visible;
-  transition-delay:0s;
-}
-.overlay-menu.open .ov-box,
-.overlay-menu.open .ov-x{pointer-events:auto}
-
-.ov-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:22}
+.overlay-menu{position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:25;transition:visibility 0s linear 1.60s}
+.overlay-menu.open{visibility:visible;transition-delay:0s}
+.overlay-menu.open .ov-box,.overlay-menu.open .ov-x{pointer-events:auto}
+.ov-svg{position:absolute;inset:0;pointer-events:none;z-index:22}
 .ov-dot-start{fill:var(--teal);opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;transition:opacity .18s ease 1.38s,transform .18s ease 1.38s}
 .ov-bead{fill:var(--teal);stroke:var(--teal-deep);stroke-width:1.5;opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;transition:opacity .16s ease 1.00s,transform .16s ease 1.00s}
 .ov-ring{fill:none;stroke:var(--teal-deep);stroke-width:2;opacity:0;transform:scale(.4);transform-origin:center;transform-box:fill-box;transition:opacity .16s ease 1.00s,transform .16s ease 1.00s}
 .ov-halo{fill:var(--teal);opacity:0;transform:scale(.4);transform-origin:center;transform-box:fill-box;transition:opacity .16s ease 1.00s,transform .16s ease 1.00s}
 .ov-accent{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .18s cubic-bezier(.4,0,.2,1) 1.00s}
 .ov-line{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .30s cubic-bezier(.4,0,.2,1) 1.12s}
-
-.ov-box{
-  position:absolute;
-  left:60px;
-  right:60px;
-  max-width:1160px;
-  margin:0 auto;
-  top:116px;
-  background:rgba(255,255,255,.98);
-  border:1px solid rgba(11,110,106,.18);
-  border-top:none;
-  border-radius:0 0 22px 22px;
-  box-shadow:0 18px 48px rgba(11,59,58,.22);
-  z-index:15;
-  padding:26px 34px 30px;
-  opacity:0;
-  transform:scaleY(0.02) translateY(-4px);
-  transform-origin:center top;
-  transition:transform .36s cubic-bezier(.55,.06,.68,.19) .62s,opacity .16s ease .82s;
-}
+.ov-box{position:absolute;left:60px;top:124px;width:1160px;max-height:564px;overflow:hidden;background:rgba(255,255,255,.98);border:1px solid rgba(11,110,106,.18);border-top:none;border-radius:0 0 22px 22px;box-shadow:0 18px 48px rgba(11,59,58,0.22);z-index:15;padding:26px 34px 30px;opacity:0;transform:scaleY(0.02) translateY(-4px);transform-origin:center top;transition:transform .36s cubic-bezier(.55,.06,.68,.19) .62s,opacity .16s ease .82s}
 .ov-head{padding-right:56px;opacity:0;transform:translateY(10px);transition:opacity .18s ease .42s,transform .18s ease .42s}
 .ov-h2{font-size:26px;font-weight:800;color:var(--teal-deep);margin:0}
 .ov-desc{font-size:14.5px;color:var(--teal-soft);margin:6px 0 0;font-weight:500}
 .ov-divider{height:2px;background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.12));margin:14px 0 18px;opacity:0;transform:scaleX(0);transform-origin:left center;transition:opacity .16s ease .30s,transform .18s ease .30s}
 .ov-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ov-card{
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:16px 19px;
-  background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);
-  border-radius:14px;
-  border:1px solid rgba(11,110,106,.16);
-  opacity:0;transform:translateY(16px) scale(.97);
-  transition:opacity .18s ease var(--dc,0s),transform .2s ease var(--dc,0s),border-color .2s ease,box-shadow .2s ease;
-}
+.ov-card{display:flex;flex-direction:column;justify-content:space-between;padding:16px 19px;background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);border-radius:14px;border:1px solid rgba(11,110,106,.16);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .18s ease var(--dc,0s),transform .2s ease var(--dc,0s),border-color .2s ease,box-shadow .2s ease}
 .ov-card:hover{transform:translateY(-3px) scale(1);box-shadow:0 10px 24px rgba(11,59,58,.13);border-color:var(--teal);transition-delay:0s !important}
 .ov-num{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.11);padding:3px 9px;border-radius:6px;margin-bottom:8px}
-.ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);margin-bottom:12px}
-.ov-status{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 14px;background:var(--teal);color:#fff;
-  border:none;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;
-  cursor:pointer;width:fit-content;transition:background .2s ease,transform .15s ease;
-}
+.ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);min-height:38px;margin-bottom:12px;display:flex;align-items:center}
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;width:fit-content}
 .ov-status:hover{background:var(--teal-deep)}
-.ov-status:active{transform:scale(.95)}
-
-.ov-x{
-  position:fixed;right:78px;top:136px;width:38px;height:38px;border-radius:50%;
-  background:var(--teal-deep);color:#fff;border:none;font-size:15px;font-weight:700;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:26;
-  opacity:0;transform:scale(0) rotate(-90deg);
-  transition:opacity .16s ease 0s,transform .18s ease 0s,background .2s ease;
-}
+.ov-x{position:absolute;left:1162px;top:144px;width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:20;opacity:0;transform:scale(0) rotate(-90deg)}
 
 .overlay-menu.open .ov-dot-start{opacity:1;transform:scale(1);transition:opacity .18s ease .05s,transform .18s cubic-bezier(.34,1.56,.64,1) .05s}
 .overlay-menu.open .ov-line{stroke-dashoffset:0;transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .27s}
@@ -190,138 +82,112 @@ body.menu-locked,body.mob-drawer-open{overflow:hidden}
 .overlay-menu.open .ov-x{opacity:1;transform:scale(1) rotate(0deg);transition:opacity .22s ease var(--xd,2.3s),transform .26s cubic-bezier(.34,1.56,.64,1) var(--xd,2.3s),background .2s ease}
 .overlay-menu.open .ov-x:hover{background:#d32f2f;transform:scale(1.1);transition-delay:0s !important}
 
-/* ============ MOBILE MENU & DRAWER (<= 768px) ============ */
-.mob-menu-toggle,.mob-drawer{display:none}
+@media (min-width:769px) and (max-width:1024px){
+  .site-header{left:36px;right:36px;top:24px;gap:12px}
+  .site-nav{gap:18px;padding:8px 16px;flex-wrap:wrap;justify-content:center}
+  .nav-link{font-size:12.5px}
+}
 
 @media (max-width:768px){
-  body{overflow:auto}
-  .site-nav,.overlay-menu,.ov-x{display:none !important}
-  .site-header{padding:16px 16px 0}
-  .logo-pill{padding:6px 14px 6px 8px;height:46px}
+  body{overflow:auto !important;overflow-x:hidden !important}
+  #container{position:relative !important;inset:auto !important;height:auto !important;min-height:100vh !important;overflow:visible !important}
+  #wrapper{height:auto !important;overflow:visible !important}
+  #content{position:relative !important;width:100% !important;transform:none !important;zoom:1 !important}
+  .slide{width:100% !important;height:auto !important;min-height:100vh !important;padding:16px 16px 32px !important}
+  .site-header{position:relative !important;top:0 !important;left:0 !important;right:0 !important;padding:0 !important;margin-bottom:22px}
+  .logo-pill{padding:6px 16px 6px 8px;gap:8px;height:46px}
   .logo-pill .icon{width:32px;height:32px}
   .logo-pill .text{width:96px;height:28px}
+  .site-nav,.overlay-menu{display:none !important}
 
-  .mob-menu-toggle{
-    display:inline-flex !important;
-    flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    width:46px;height:46px;border-radius:50%;
-    background:rgba(255,255,255,.92);border:1px solid rgba(11,110,106,.18);
-    box-shadow:0 4px 16px rgba(11,59,58,.14);cursor:pointer;padding:0;
-  }
+  .mob-menu-toggle{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid rgba(11,110,106,.18);box-shadow:0 4px 16px rgba(11,59,58,.14);cursor:pointer;padding:0}
   .mob-menu-toggle span{display:block;width:20px;height:2.5px;border-radius:99px;background:var(--teal-deep)}
 
-  .mob-drawer{
-    display:flex !important;position:fixed;inset:0;z-index:9999;
-    align-items:flex-start;justify-content:center;padding:16px 14px;
-    background:rgba(11,59,58,.62);backdrop-filter:blur(8px);
-    opacity:0;visibility:hidden;pointer-events:none;
-    transition:opacity .26s ease,visibility 0s linear .26s;
-  }
+  .mob-drawer{display:flex !important;position:fixed;inset:0;z-index:9999;align-items:flex-start;justify-content:center;padding:16px 14px;background:rgba(11,59,58,.62);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility 0s linear .26s}
   .mob-drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .26s ease,visibility 0s linear 0s}
-  .mob-drawer-panel{
-    width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;
-    background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(6,34,33,.38);
-    transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.22,1,.36,1);
-  }
+  .mob-drawer-panel{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(6,34,33,.38);border:1px solid rgba(11,110,106,.16);transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.22,1,.36,1)}
   .mob-drawer.open .mob-drawer-panel{transform:translateY(0) scale(1)}
 
-  .mob-dr-head{
-    background:linear-gradient(135deg,#0B3B3A 0%,#0E5E5A 100%);
-    padding:16px 18px;color:#fff;position:sticky;top:0;z-index:5;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    border-bottom:3px solid var(--cyan);
-  }
-  .mob-dr-brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .mob-dr-brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
-  .mob-dr-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:1.8px;color:var(--cyan);display:block}
-  .mob-dr-title{font-size:16px;font-weight:800;margin:0;color:#fff}
-  .mob-dr-close{
-    width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
-    background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:700;cursor:pointer;
-  }
-  .mob-dr-body{padding:16px}
-  .mob-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .mob-menu-card{
-    display:flex;flex-direction:column;min-height:112px;padding:13px 12px;
-    border-radius:16px;border:1px solid rgba(11,110,106,.16);
-    background:linear-gradient(145deg,#F0FAF8,#D8F3EC);text-align:left;cursor:pointer;
-    font-family:var(--font);transition:transform .16s ease;
-  }
-  .mob-menu-card:active{transform:scale(.97)}
-  .mob-card-num{font-size:10.5px;font-weight:800;color:var(--teal);margin-bottom:8px}
-  .mob-card-title{font-size:13.5px;font-weight:800;color:var(--teal-deep);line-height:1.3}
+  .mob-dr-head{background:linear-gradient(135deg,#0B3B3A 0%,#0E5E5A 100%);padding:18px 18px 16px;color:#fff;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--cyan)}
+  .mob-dr-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .mob-dr-brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex-shrink:0}
+  .mob-dr-head-text{min-width:0;flex:1}
+  .mob-dr-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:1.8px;color:var(--cyan);text-transform:uppercase;display:block;line-height:1.25;margin-bottom:2px}
+  .mob-dr-title{font-size:16px;font-weight:800;color:#fff;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mob-dr-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:700;cursor:pointer;flex-shrink:0}
+
+  .mob-dr-body{padding:18px 16px 20px}
+  .mob-menu-intro{font-size:12.5px;line-height:1.55;color:var(--teal-soft);margin:0 0 14px;font-weight:500}
+  .mob-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .mob-menu-card{position:relative;display:flex;flex-direction:column;min-height:124px;padding:13px 12px;border-radius:16px;border:1px solid rgba(11,110,106,.16);text-align:left;cursor:pointer;overflow:hidden;font-family:var(--font);box-shadow:0 4px 12px rgba(11,59,58,.06)}
+  .mob-menu-card--1{background:linear-gradient(145deg,#F0FAF8,#D8F3EC);border-top:3px solid #0B3B3A}
+  .mob-menu-card--2{background:linear-gradient(145deg,#EDF8F7,#D5EFEA);border-top:3px solid #0B6E6A}
+  .mob-menu-card--3{background:linear-gradient(145deg,#F3F8FB,#DCEAF4);border-top:3px solid #1E5F74}
+  .mob-menu-card--4{background:linear-gradient(145deg,#F8F6EE,#ECE5CD);border-top:3px solid #B68F34}
+  .mob-menu-card--5{background:linear-gradient(145deg,#F2F6F5,#DCE6E4);border-top:3px solid #2A5C5A}
+  .mob-menu-card--6{background:linear-gradient(145deg,#EEF7FA,#D6EAF2);border-top:3px solid #0F766E}
+  .mob-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:10px}
+  .mob-card-num{font-size:10.5px;font-weight:800;color:var(--teal-deep);background:rgba(255,255,255,.78);padding:2px 8px;border-radius:6px}
+  .mob-card-ico{width:28px;height:28px;border-radius:9px;background:rgba(11,59,58,.08);display:inline-flex;align-items:center;justify-content:center;color:var(--teal-deep)}
+  .mob-card-title{font-size:13.5px;font-weight:800;color:var(--teal-deep);line-height:1.32;margin-bottom:8px}
   .mob-card-meta{font-size:10.5px;font-weight:700;color:var(--teal);margin-top:auto}
 
   .mob-sub-view{display:none}
-  .mob-sub-view.active{display:block;animation:mobFade .24s ease both}
+  .mob-sub-view.active{display:block;animation:mobFadeSlide .25s ease forwards}
   .mob-main-view.hidden{display:none}
-  @keyframes mobFade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes mobFadeSlide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
 
-  .mob-back-btn{
-    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
-    border:1px solid rgba(11,110,106,.24);background:#F1FAF8;color:var(--teal-deep);
-    font-family:var(--font);font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:12px;
-  }
-  .mob-sub-hero{
-    background:linear-gradient(145deg,#0B3B3A 0%,#0E5C58 100%);
-    color:#fff;padding:14px 16px;border-radius:16px;margin-bottom:12px;border-left:4px solid var(--cyan);
-  }
-  .mob-sub-title{font-size:18px;font-weight:800;margin:2px 0 6px}
-  .mob-sub-desc{font-size:12.5px;margin:0;color:rgba(255,255,255,.85)}
-  .mob-sub-list{display:flex;flex-direction:column;gap:9px}
-  .mob-sub-item{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:12px 14px;background:linear-gradient(135deg,#F6FCFA 0%,#E7F6F1 100%);
-    border:1px solid rgba(11,110,106,.16);border-radius:14px;color:var(--teal-deep);
-  }
-  .mob-sub-num{
-    width:28px;height:28px;border-radius:8px;background:var(--teal-deep);color:var(--cyan);
-    font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
-  .mob-sub-name{font-size:13.5px;font-weight:700}
-  .mob-sub-go{
-    border:none;background:var(--teal);color:#fff;border-radius:999px;
-    padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;
-  }
+  .mob-back-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(11,110,106,.24);background:#F1FAF8;color:var(--teal-deep);font-family:var(--font);font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:14px}
+  .mob-sub-hero{background:linear-gradient(145deg,#0B3B3A 0%,#0E5C58 100%);color:#fff;padding:16px;border-radius:16px;margin-bottom:14px;border-left:4px solid var(--cyan)}
+  .mob-sub-kicker{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--cyan);display:block;margin-bottom:5px}
+  .mob-sub-title{font-size:19px;font-weight:800;margin:0 0 6px}
+  .mob-sub-desc{font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.84);margin:0}
+  .mob-sub-list{display:flex;flex-direction:column;gap:10px}
+  .mob-sub-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 14px;background:linear-gradient(135deg,#F6FCFA 0%,#E7F6F1 100%);border:1px solid rgba(11,110,106,.16);border-radius:14px;text-decoration:none;color:var(--teal-deep)}
+  .mob-sub-item-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .mob-sub-num{width:30px;height:30px;border-radius:9px;background:var(--teal-deep);color:var(--cyan);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mob-sub-name{font-size:13.5px;font-weight:700;color:var(--teal-deep)}
+  .mob-sub-go{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mob-dr-foot{padding:12px 16px 16px;border-top:1px solid rgba(11,110,106,.1);text-align:center;font-size:11px;color:var(--teal-soft);background:#F8FCFB;border-radius:0 0 24px 24px}
 }
 </style>
 </head>
 <body>
-<div class="stage-wrap" id="stageWrap">
-  <div class="hero-dim">
-    <header class="site-header">
-      <a class="logo-pill" href="#" data-nav="Beranda">
-        <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
-        <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru (1).png" alt="INFOTRINK">
-      </a>
-
-      <nav class="site-nav" aria-label="Navigasi utama">
-        <a class="nav-link on" href="#" data-nav="Beranda">Beranda</a>
-        <a class="nav-link" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
-        <a class="nav-link" href="#" data-nav="Ruang Gagasan">Ruang Gagasan</a>
-        <a class="nav-link" href="#" data-nav="Arah &amp; Inovasi">Arah &amp; Inovasi</a>
-        <a class="nav-link" href="#" data-nav="Rekam Jejak">Rekam Jejak</a>
-        <a class="nav-link" href="#" data-nav="Media Digital">Media Digital</a>
-      </nav>
-
-      <button type="button" class="mob-menu-toggle" id="mobMenuOpen" aria-label="Buka daftar isi menu" aria-controls="mobDrawer" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </header>
-
-    <main class="hero-center"></main>
+<main id="container">
+  <div id="wrapper">
+    <div id="content">
+      <div class="slide" data-slide>
+        <div class="hero-dim">
+          <header class="site-header">
+            <a class="logo-pill" href="#" data-nav="Beranda">
+              <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
+              <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru (1).png" alt="INFOTRINK">
+            </a>
+            <nav class="site-nav" aria-label="Navigasi utama">
+              <a class="nav-link on" href="#" data-nav="Beranda">Beranda</a>
+              <a class="nav-link" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
+              <a class="nav-link" href="#" data-nav="Ruang Gagasan">Ruang Gagasan</a>
+              <a class="nav-link" href="#" data-nav="Arah &amp; Inovasi">Arah &amp; Inovasi</a>
+              <a class="nav-link" href="#" data-nav="Rekam Jejak">Rekam Jejak</a>
+              <a class="nav-link" href="#" data-nav="Media Digital">Media Digital</a>
+            </nav>
+            <button type="button" class="mob-menu-toggle" id="mobMenuOpen" aria-label="Buka daftar isi menu" aria-controls="mobDrawer" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </header>
+        </div>
+        <div class="overlays" data-overlays></div>
+      </div>
+    </div>
   </div>
+</main>
 
-  <div data-overlays></div>
-</div>
-
-<!-- Drawer HP -->
 <div class="mob-drawer" id="mobDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Daftar Isi Menu INFOTRINK">
   <div class="mob-drawer-panel">
     <div class="mob-dr-head">
       <div class="mob-dr-brand">
         <img src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK">
-        <div>
+        <div class="mob-dr-head-text">
           <span class="mob-dr-eyebrow" id="mobDrEyebrow">NAVIGASI UTAMA</span>
           <h3 class="mob-dr-title" id="mobDrTitle">Daftar Isi <span translate="no">INFOTRINK</span></h3>
         </div>
@@ -330,17 +196,20 @@ body.menu-locked,body.mob-drawer-open{overflow:hidden}
     </div>
     <div class="mob-dr-body">
       <div class="mob-main-view" id="mobMainView">
+        <p class="mob-menu-intro">Pilih salah satu menu di bawah ini untuk menelusuri halaman dan dokumentasi <span translate="no">INFOTRINK</span> secara terstruktur.</p>
         <div class="mob-menu-grid" id="mobMenuGrid"></div>
       </div>
       <div class="mob-sub-view" id="mobSubView">
         <button type="button" class="mob-back-btn" id="mobBackBtn">← Kembali ke Daftar Isi</button>
         <div class="mob-sub-hero">
+          <span class="mob-sub-kicker" id="mobSubKicker">SUB-MENU</span>
           <h4 class="mob-sub-title" id="mobSubTitle"></h4>
           <p class="mob-sub-desc" id="mobSubDesc"></p>
         </div>
         <div class="mob-sub-list" id="mobSubList"></div>
       </div>
     </div>
+    <div class="mob-dr-foot">© 2026 <span translate="no">INFOTRINK</span> • JRI MUNAWAR GROUP</div>
   </div>
 </div>
 
@@ -351,115 +220,96 @@ var $ = function(s,c){ return (c||document).querySelector(s); };
 var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function brand(s){ return esc(s).replace(/\bINFOTRINK\b/g,'<span translate="no">INFOTRINK</span>'); }
+function slug(s){ return String(s).toLowerCase().replace(/&/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
 
+var FILE_MAP = {
+  "Tentang INFOTRINK": { "Mengenal INFOTRINK":"profil-mengenal.html", "Latar Belakang":"latar-belakang-info.html", "Tujuan dan Maksud":"tujuan-maksud-info.html", "Filosofi INFOTRINK":"nilai-filosofi.html", "Visi dan Arah":"arah-visi.html" },
+  "Ruang Gagasan": { "Informasi dan Penjelasan":"info-penjelasan.html", "Wawasan dan Pemahaman":"wawasan-pemahaman.html", "Ide dan Pemikiran":"ide-pemikiran.html", "Karya dan Kreasi":"karya-kreasi.html", "Pengetahuan dan Pembelajaran":"pengetahuan-pembelajaran.html" },
+  "Arah & Inovasi": { "Pengembangan Identitas":"arah-identitas.html", "Pengembangan Digital":"arah-digital.html", "Pengembangan Kreativitas":"arah-kreativitas.html", "Pengembangan Bidang":"arah-bidang.html", "Rencana Pengembangan":"agenda-pengembangan.html" },
+  "Rekam Jejak": { "Awal Pembentukan":"awal-mula.html", "Perjalanan INFOTRINK":"kronologi-perjalanan.html", "Pencapaian Perkembangan":"capaian-tahapan.html", "Tonggak Perjalanan":"tonggak-utama.html" },
+  "Media Digital": { "Media Sosial":"kanal-sosial.html", "Media Pembangunan":"kanal-pembangunan.html", "Media Karya":"kanal-karya.html" }
+};
+var FOLDER_MAP = { "Tentang INFOTRINK":"tentang-infotrink", "Ruang Gagasan":"ruang-infotrink", "Arah & Inovasi":"pengembangan-infotrink", "Rekam Jejak":"jejak-infotrink", "Media Digital":"media-digital" };
 var SUB_MENUS = {
-  "Tentang INFOTRINK": {
-    description: "Identitas dasar, latar belakang, tujuan, filosofi, dan visi INFOTRINK.",
-    items: ["Mengenal INFOTRINK","Latar Belakang","Tujuan dan Maksud","Filosofi INFOTRINK","Visi dan Arah"]
-  },
-  "Ruang Gagasan": {
-    description: "Informasi, wawasan, pemikiran, karya, dan pembelajaran.",
-    items: ["Informasi dan Penjelasan","Wawasan dan Pemahaman","Ide dan Pemikiran","Karya dan Kreasi","Pengetahuan dan Pembelajaran"]
-  },
-  "Arah & Inovasi": {
-    description: "Pengembangan identitas, digital, kreativitas, bidang, dan rencana.",
-    items: ["Pengembangan Identitas","Pengembangan Digital","Pengembangan Kreativitas","Pengembangan Bidang","Rencana Pengembangan"]
-  },
-  "Rekam Jejak": {
-    description: "Awal pembentukan, perjalanan, pencapaian, dan tonggak utama.",
-    items: ["Awal Pembentukan","Perjalanan INFOTRINK","Pencapaian Perkembangan","Tonggak Perjalanan"]
-  },
-  "Media Digital": {
-    description: "Kanal media sosial, pembangunan, dan karya.",
-    items: ["Media Sosial","Media Pembangunan","Media Karya"]
-  }
+  "Tentang INFOTRINK": { description:"Mengenal identitas dasar, latar belakang, tujuan, filosofi, serta visi dan arah perjalanan INFOTRINK.", items:Object.keys(FILE_MAP["Tentang INFOTRINK"]) },
+  "Ruang Gagasan": { description:"Pusat informasi, wawasan, pemikiran, karya kreasi, serta materi pengetahuan dan pembelajaran.", items:Object.keys(FILE_MAP["Ruang Gagasan"]) },
+  "Arah & Inovasi": { description:"Inisiatif penguatan identitas, ekosistem digital, kreativitas, bidang garapan, dan rencana pengembangan.", items:Object.keys(FILE_MAP["Arah & Inovasi"]) },
+  "Rekam Jejak": { description:"Rekam jejak dari awal pembentukan, perjalanan, pencapaian perkembangan, hingga tonggak penting.", items:Object.keys(FILE_MAP["Rekam Jejak"]) },
+  "Media Digital": { description:"Direktori kanal digital yang terhubung dalam ekosistem media sosial, pembangunan, dan karya.", items:Object.keys(FILE_MAP["Media Digital"]) }
 };
 var MOB_MENUS = [
-  { key:"Beranda", label:"Beranda", meta:"Halaman Utama" },
-  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"5 Sub-menu →" },
-  { key:"Ruang Gagasan", label:"Ruang Gagasan", meta:"5 Sub-menu →" },
-  { key:"Arah & Inovasi", label:"Arah & Inovasi", meta:"5 Sub-menu →" },
-  { key:"Rekam Jejak", label:"Rekam Jejak", meta:"4 Sub-menu →" },
-  { key:"Media Digital", label:"Media Digital", meta:"3 Sub-menu →" }
+  { key:"Beranda", label:"Beranda", meta:"Halaman Utama", icon:"⌂" },
+  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"5 Sub-menu →", icon:"ⓘ" },
+  { key:"Ruang Gagasan", label:"Ruang Gagasan", meta:"5 Sub-menu →", icon:"❖" },
+  { key:"Arah & Inovasi", label:"Arah & Inovasi", meta:"5 Sub-menu →", icon:"↗" },
+  { key:"Rekam Jejak", label:"Rekam Jejak", meta:"4 Sub-menu →", icon:"◷" },
+  { key:"Media Digital", label:"Media Digital", meta:"3 Sub-menu →", icon:"▣" }
 ];
 var NAV_X = { "Tentang INFOTRINK":640, "Ruang Gagasan":775, "Arah & Inovasi":935, "Rekam Jejak":1075, "Media Digital":1175 };
-var OV_LEFT = 60, OV_TOP = 116;
+var OV_LEFT = 60, OV_TOP = 124;
 
+function subPageHref(menu, item){
+  return "halaman/" + (FOLDER_MAP[menu] || slug(menu)) + "/" + (FILE_MAP[menu][item] || slug(item) + "-page.html");
+}
 function renderOverlays(){
   var host = $("[data-overlays]"); if(!host) return;
   var html = "";
   for(var menu in SUB_MENUS){
-    var data = SUB_MENUS[menu];
-    var x = NAV_X[menu] || 910;
-    var path = "M "+x+" 74 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP;
+    var data = SUB_MENUS[menu], x = NAV_X[menu] || 910;
+    var path = "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP;
     var cards = "", total = data.items.length;
     for(var i=0;i<total;i++){
-      var item = data.items[i];
-      var od = (1.88 + i*0.05).toFixed(2);
-      var cd = ((total - 1 - i)*0.03).toFixed(2);
-      cards += '<div class="ov-card" data-menu-key="'+esc(menu)+'" data-item-title="'+esc(item)+'" style="--do:'+od+'s;--dc:'+cd+'s">'
-        + '<div><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span><div class="ov-title">'+brand(item)+'</div></div>'
-        + '<button type="button" class="ov-status" data-del-item>Hapus</button></div>';
+      var item = data.items[i], od = (1.88 + i*0.05).toFixed(2), cd = ((total - 1 - i)*0.03).toFixed(2);
+      cards += '<div class="ov-card" style="--do:'+od+'s;--dc:'+cd+'s"><div><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span><div class="ov-title">'+brand(item)+'</div></div><a class="ov-status" href="'+esc(subPageHref(menu,item))+'">Buka Halaman →</a></div>';
     }
     var xd = (1.88 + (total-1)*0.05 + 0.28).toFixed(2);
-    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s">'
-      + '<svg class="ov-svg" aria-hidden="true">'
-      + '<circle class="ov-dot-start" cx="'+x+'" cy="74" r="5"></circle>'
-      + '<path class="ov-line" d="'+path+'" pathLength="1"></path>'
-      + '<path class="ov-accent" d="M '+OV_LEFT+' '+OV_TOP+' L '+(OV_LEFT+44)+' '+OV_TOP+'" pathLength="1"></path>'
-      + '<circle class="ov-halo" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="16"></circle>'
-      + '<circle class="ov-ring" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="9"></circle>'
-      + '<path class="ov-bead" d="M '+OV_LEFT+' '+(OV_TOP-6.5)+' L '+(OV_LEFT+6.5)+' '+OV_TOP+' L '+OV_LEFT+' '+(OV_TOP+6.5)+' L '+(OV_LEFT-6.5)+' '+OV_TOP+' Z"></path>'
-      + '</svg>'
-      + '<div class="ov-box"><div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+brand(data.description)+'</p></div>'
-      + '<div class="ov-divider"></div><div class="ov-cards">'+cards+'</div></div>'
-      + '<button type="button" class="ov-x" data-close aria-label="Tutup daftar isi">✕</button></div>';
+    html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s"><svg class="ov-svg" width="1280" height="720" aria-hidden="true"><circle class="ov-dot-start" cx="'+x+'" cy="78" r="5"></circle><path class="ov-line" d="'+path+'" pathLength="1"></path><path class="ov-accent" d="M '+OV_LEFT+' '+OV_TOP+' L '+(OV_LEFT+44)+' '+OV_TOP+'" pathLength="1"></path><circle class="ov-halo" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="16"></circle><circle class="ov-ring" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="9"></circle><path class="ov-bead" d="M '+OV_LEFT+' '+(OV_TOP-6.5)+' L '+(OV_LEFT+6.5)+' '+OV_TOP+' L '+OV_LEFT+' '+(OV_TOP+6.5)+' L '+(OV_LEFT-6.5)+' '+OV_TOP+' Z"></path></svg><div class="ov-box"><div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+brand(data.description)+'</p></div><div class="ov-divider"></div><div class="ov-cards">'+cards+'</div></div><button type="button" class="ov-x" data-close aria-label="Tutup daftar isi">✕</button></div>';
   }
   host.innerHTML = html;
 }
-
 function renderMobileGrid(){
   var grid = $("#mobMenuGrid"); if(!grid) return;
   grid.innerHTML = MOB_MENUS.map(function(m,i){
-    var count = SUB_MENUS[m.key] ? SUB_MENUS[m.key].items.length + " Sub-menu →" : m.meta;
-    return '<button type="button" class="mob-menu-card" data-mob-nav="'+esc(m.key)+'">'
-      + '<span class="mob-card-num">'+String(i+1).padStart(2,"0")+'</span>'
-      + '<span class="mob-card-title">'+brand(m.label)+'</span>'
-      + '<span class="mob-card-meta">'+esc(count)+'</span></button>';
+    return '<button type="button" class="mob-menu-card mob-menu-card--'+(i+1)+'" data-mob-nav="'+esc(m.key)+'"><div class="mob-card-top"><span class="mob-card-num">'+String(i+1).padStart(2,"0")+'</span><span class="mob-card-ico">'+m.icon+'</span></div><div class="mob-card-title">'+brand(m.label)+'</div><div class="mob-card-meta">'+esc(m.meta)+'</div></button>';
   }).join("");
 }
 
-function removeSubItem(menuKey, itemTitle, cardEl){
-  if(SUB_MENUS[menuKey]){
-    SUB_MENUS[menuKey].items = SUB_MENUS[menuKey].items.filter(function(x){ return x !== itemTitle; });
-  }
-  if(cardEl && cardEl.parentNode){ cardEl.parentNode.removeChild(cardEl); }
-  renderMobileGrid();
+var state = { activeMenu:null, scale:1, layoutFrame:0 };
+function updateScale(){
+  if(window.innerWidth <= 768) return;
+  var el = $("#container"); if(!el) return;
+  state.scale = Math.max(el.clientWidth/1280, 0.5);
+  var c = $("#content"); if(c) c.style.zoom = state.scale;
+  var w = $("#wrapper"); if(w) w.style.height = Math.ceil(720 * state.scale) + "px";
 }
-
-var activeMenu = null;
-function updateNav(key){
-  $$(".nav-link").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-nav") === key); });
+function updateNavHighlight(){
+  $$(".nav-link").forEach(function(l){
+    var item = l.getAttribute("data-nav");
+    l.classList.toggle("on", state.activeMenu ? state.activeMenu===item : item==="Beranda");
+  });
 }
 function openMenu(item){
   if(window.innerWidth <= 768){ openMobDrawer(item); return; }
-  if(activeMenu === item){ closeMenu(); return; }
-  if(activeMenu){ var old = $('.overlay-menu[data-menu="'+activeMenu+'"]'); if(old) old.classList.remove("open"); }
-  activeMenu = item;
-  var ov = $('.overlay-menu[data-menu="'+item+'"]'); if(ov) ov.classList.add("open");
-  $("#stageWrap").classList.add("menu-open");
+  var slide = $("[data-slide]"); if(!slide) return;
+  if(state.activeMenu === item){ closeMenu(); return; }
+  if(state.activeMenu){ var old = slide.querySelector('.overlay-menu[data-menu="'+state.activeMenu+'"]'); if(old) old.classList.remove("open"); }
+  state.activeMenu = item;
+  var ov = slide.querySelector('.overlay-menu[data-menu="'+item+'"]'); if(ov) ov.classList.add("open");
+  slide.classList.add("menu-open");
   document.body.classList.add("menu-locked");
-  updateNav(item);
+  updateNavHighlight();
 }
 function closeMenu(){
-  if(!activeMenu) return;
-  var ov = $('.overlay-menu[data-menu="'+activeMenu+'"]'); if(ov) ov.classList.remove("open");
-  $("#stageWrap").classList.remove("menu-open");
+  if(!state.activeMenu) return;
+  var slide = $("[data-slide]");
+  if(slide){
+    var ov = slide.querySelector('.overlay-menu[data-menu="'+state.activeMenu+'"]'); if(ov) ov.classList.remove("open");
+    slide.classList.remove("menu-open");
+  }
   document.body.classList.remove("menu-locked");
-  activeMenu = null;
-  updateNav("Beranda");
+  state.activeMenu = null;
+  updateNavHighlight();
 }
-
 function showMobMain(){
   $("#mobMainView").classList.remove("hidden");
   $("#mobSubView").classList.remove("active");
@@ -467,15 +317,14 @@ function showMobMain(){
   $("#mobDrTitle").innerHTML = 'Daftar Isi <span translate="no">INFOTRINK</span>';
 }
 function showMobSub(key){
-  var data = SUB_MENUS[key]; if(!data) return;
+  var data = SUB_MENUS[key]; if(!data){ closeMobDrawer(); return; }
   $("#mobDrEyebrow").textContent = "SUB-MENU";
   $("#mobDrTitle").innerHTML = brand(key);
+  $("#mobSubKicker").textContent = data.items.length + " HALAMAN TERSEDIA";
   $("#mobSubTitle").innerHTML = brand(key);
   $("#mobSubDesc").innerHTML = brand(data.description);
   $("#mobSubList").innerHTML = data.items.map(function(item,i){
-    return '<div class="mob-sub-item" data-menu-key="'+esc(key)+'" data-item-title="'+esc(item)+'">'
-      + '<span style="display:flex;align-items:center;gap:10px"><span class="mob-sub-num">'+String(i+1).padStart(2,"0")+'</span><span class="mob-sub-name">'+brand(item)+'</span></span>'
-      + '<button type="button" class="mob-sub-go" data-del-item>Hapus</button></div>';
+    return '<a class="mob-sub-item" href="'+esc(subPageHref(key,item))+'"><span class="mob-sub-item-left"><span class="mob-sub-num">'+String(i+1).padStart(2,"0")+'</span><span class="mob-sub-name">'+brand(item)+'</span></span><span class="mob-sub-go">→</span></a>';
   }).join("");
   $("#mobMainView").classList.add("hidden");
   $("#mobSubView").classList.remove("active");
@@ -497,15 +346,6 @@ function closeMobDrawer(){
 }
 
 document.addEventListener("click", function(e){
-  var delBtn = e.target.closest("[data-del-item]");
-  if(delBtn){
-    e.preventDefault();
-    var box = delBtn.closest(".ov-card, .mob-sub-item");
-    var mKey = box ? box.getAttribute("data-menu-key") : "";
-    var title = box ? box.getAttribute("data-item-title") : "";
-    removeSubItem(mKey, title, box);
-    return;
-  }
   if(e.target.closest("#mobMenuOpen")){ e.preventDefault(); openMobDrawer(); return; }
   if(e.target.closest("#mobMenuClose") || e.target.id === "mobDrawer"){ e.preventDefault(); closeMobDrawer(); return; }
   if(e.target.closest("#mobBackBtn")){ e.preventDefault(); showMobMain(); return; }
@@ -516,9 +356,17 @@ document.addEventListener("click", function(e){
   if(e.target.closest("[data-close]")){ e.preventDefault(); closeMenu(); }
 });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeMenu(); closeMobDrawer(); } });
+window.addEventListener("resize", function(){
+  if(window.innerWidth <= 768){ var c=$("#content"), w=$("#wrapper"); if(c) c.style.zoom=""; if(w) w.style.height=""; return; }
+  closeMobDrawer();
+  if(state.layoutFrame) return;
+  state.layoutFrame = requestAnimationFrame(function(){ state.layoutFrame = 0; updateScale(); });
+});
 
 renderOverlays();
 renderMobileGrid();
+updateScale();
+updateNavHighlight();
 })();
 </script>
 </body>
