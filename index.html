@@ -13,10 +13,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
 <link rel="preload" as="image" href="Logo 3D Glossy INFOTRINK Kuning Biru (1).png">
-<link rel="preload" as="image" href="Tanda Kutip Biru Mengilap.png">
-<link rel="preload" as="image" href="slide/hero_4_narasumber.jpg">
-<link rel="preload" as="image" href="slide/hero_berbagi_sesama.jpg">
-<link rel="preload" as="image" href="slide/hero_pembangunan.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,13 +36,11 @@ body.menu-locked #container{overflow:hidden}
 #wrapper{width:100%;position:relative;overflow:hidden;background:#0B3B3A}
 #content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
 
-@keyframes marqueeHero{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
 /* Tombol Hamburger & Drawer Mobile (sembunyi di Desktop) */
 .mob-menu-toggle{display:none}
 .mob-drawer{display:none}
 
-/* ============ HERO SLIDE ============ */
+/* ============ SLIDE / HEADER ============ */
 .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg-grad)}
 .hero-dim{transition:opacity .35s ease}
 .slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
@@ -59,35 +53,6 @@ body.menu-locked #container{overflow:hidden}
 .nav-link{font-size:13.5px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;transition:color .2s,border-color .2s;white-space:nowrap}
 .nav-link:hover{color:var(--teal)}
 .nav-link.on{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
-
-.hero-text{position:absolute;left:70px;top:150px;width:560px;z-index:5}
-.hero-title{font-weight:800;font-size:32px;line-height:1.3;color:var(--teal-deep);letter-spacing:-.5px;text-transform:uppercase;margin:0;text-align:left}
-.hero-quote{display:flex;align-items:flex-start;margin-top:44px;gap:10px}
-.hero-quote img{flex-shrink:0;width:58px;height:48px;margin-top:-8px;object-fit:contain;user-select:none}
-.hero-quote p{font-weight:400;font-size:16.5px;line-height:1.6;color:var(--ink);text-align:justify;text-justify:inter-word;width:470px;margin:0}
-.hero-actions{display:flex;justify-content:space-between;align-items:center;margin-top:52px;margin-left:58px;width:470px;position:relative;z-index:10}
-.btn-image{position:relative;display:inline-flex;align-items:center;height:44px;cursor:default;text-decoration:none;z-index:5;user-select:none}
-.btn-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0}
-.btn-image span{position:relative;z-index:1;font-size:16px;font-weight:700;color:#1a1a1a;letter-spacing:.3px;pointer-events:none}
-.btn-telusuri{justify-content:flex-end;padding-right:40px;padding-left:60px}
-.btn-kenali{justify-content:flex-start;padding-left:40px;padding-right:60px}
-
-.hero-marquee{margin-top:44px;margin-left:58px;width:470px;padding:10px 0;background:rgba(11,110,106,.07);border-radius:999px;border:1px solid rgba(11,110,106,.22);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
-.hero-marquee-inner{display:inline-flex;align-items:center;animation:marqueeHero 40s linear infinite;will-change:transform}
-.hm-group{display:inline-flex;align-items:center}
-.hm-item{display:inline-flex;align-items:center}
-.hm-text{font-size:12px;font-weight:600;letter-spacing:2px;color:rgba(11,110,106,.85);padding:0 22px;white-space:nowrap}
-.hm-dot{color:rgba(11,110,106,.4);font-size:11px;margin:0 5px}
-
-.hero-photos{position:absolute;left:660px;top:150px;width:550px;height:555px;z-index:3}
-.photo-card{position:absolute;width:256px;height:256px}
-.photo-card::before{content:"";position:absolute;top:18px;left:-18px;width:100%;height:100%;background:linear-gradient(135deg,#0B6E6A,#5B7A78);border-radius:18px;opacity:.3}
-.photo-frame{position:relative;width:100%;height:100%;padding:8px;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.36) 55%,rgba(129,246,239,.38));border:1px solid rgba(255,255,255,.7);border-radius:18px;box-shadow:0 8px 22px rgba(11,59,58,.12);backdrop-filter:blur(6px)}
-.photo-frame img{width:240px;height:240px;object-fit:cover;border-radius:12px;display:block}
-.photo-tl{top:0;left:0}
-.photo-tr{top:20px;left:294px}
-.photo-bl{top:279px;left:0}
-.photo-br{top:299px;left:294px}
 
 /* ============ DAFTAR ISI OVERLAY (DESKTOP) ============ */
 .overlay-menu{
@@ -257,64 +222,18 @@ body.menu-locked #container{overflow:hidden}
   transition:opacity .16s ease 0s, transform .18s ease 0s, background .2s ease;
 }
 
-.overlay-menu.open .ov-dot-start{
-  opacity:1;
-  transform:scale(1);
-  transition:opacity .18s ease .05s, transform .18s cubic-bezier(.34,1.56,.64,1) .05s;
-}
-.overlay-menu.open .ov-line{
-  stroke-dashoffset:0;
-  transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .27s;
-}
-.overlay-menu.open .ov-bead{
-  opacity:1;
-  transform:scale(1);
-  transition:opacity .18s ease .63s, transform .22s cubic-bezier(.34,1.56,.64,1) .63s;
-}
-.overlay-menu.open .ov-halo{
-  opacity:.16;
-  transform:scale(1);
-  transition:opacity .24s ease .69s, transform .24s cubic-bezier(.34,1.56,.64,1) .69s;
-}
-.overlay-menu.open .ov-ring{
-  opacity:1;
-  transform:scale(1);
-  transition:opacity .22s ease .71s, transform .22s cubic-bezier(.34,1.56,.64,1) .71s;
-}
-.overlay-menu.open .ov-accent{
-  stroke-dashoffset:0;
-  transition:stroke-dashoffset .22s cubic-bezier(.4,0,.2,1) .78s;
-}
-.overlay-menu.open .ov-box{
-  opacity:1;
-  transform:scaleY(1) translateY(0);
-  transition:opacity .28s ease 1.00s, transform .36s cubic-bezier(.22,1,.36,1) 1.00s;
-}
-.overlay-menu.open .ov-head{
-  opacity:1;
-  transform:translateY(0);
-  transition:opacity .24s ease 1.36s, transform .24s ease 1.36s;
-}
-.overlay-menu.open .ov-divider{
-  opacity:1;
-  transform:scaleX(1);
-  transition:opacity .22s ease 1.58s, transform .26s cubic-bezier(.22,1,.36,1) 1.58s;
-}
-.overlay-menu.open .ov-card{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  transition:opacity .24s ease var(--do, 1.88s), transform .26s cubic-bezier(.22,1,.36,1) var(--do, 1.88s), border-color .2s ease, box-shadow .2s ease;
-}
-.overlay-menu.open .ov-x{
-  opacity:1;
-  transform:scale(1) rotate(0deg);
-  transition:opacity .22s ease var(--xd, 2.3s), transform .26s cubic-bezier(.34,1.56,.64,1) var(--xd, 2.3s), background .2s ease;
-}
-.overlay-menu.open .ov-x:hover{
-  background:#d32f2f;
-  transform:scale(1.1) rotate(0deg);
-  transition-delay:0s !important;
-}
+.overlay-menu.open .ov-dot-start{opacity:1;transform:scale(1);transition:opacity .18s ease .05s,transform .18s cubic-bezier(.34,1.56,.64,1) .05s}
+.overlay-menu.open .ov-line{stroke-dashoffset:0;transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .27s}
+.overlay-menu.open .ov-bead{opacity:1;transform:scale(1);transition:opacity .18s ease .63s,transform .22s cubic-bezier(.34,1.56,.64,1) .63s}
+.overlay-menu.open .ov-halo{opacity:.16;transform:scale(1);transition:opacity .24s ease .69s,transform .24s cubic-bezier(.34,1.56,.64,1) .69s}
+.overlay-menu.open .ov-ring{opacity:1;transform:scale(1);transition:opacity .22s ease .71s,transform .22s cubic-bezier(.34,1.56,.64,1) .71s}
+.overlay-menu.open .ov-accent{stroke-dashoffset:0;transition:stroke-dashoffset .22s cubic-bezier(.4,0,.2,1) .78s}
+.overlay-menu.open .ov-box{opacity:1;transform:scaleY(1) translateY(0);transition:opacity .28s ease 1.00s,transform .36s cubic-bezier(.22,1,.36,1) 1.00s}
+.overlay-menu.open .ov-head{opacity:1;transform:translateY(0);transition:opacity .24s ease 1.36s,transform .24s ease 1.36s}
+.overlay-menu.open .ov-divider{opacity:1;transform:scaleX(1);transition:opacity .22s ease 1.58s,transform .26s cubic-bezier(.22,1,.36,1) 1.58s}
+.overlay-menu.open .ov-card{opacity:1;transform:translateY(0) scale(1);transition:opacity .24s ease var(--do,1.88s),transform .26s cubic-bezier(.22,1,.36,1) var(--do,1.88s),border-color .2s ease,box-shadow .2s ease}
+.overlay-menu.open .ov-x{opacity:1;transform:scale(1) rotate(0deg);transition:opacity .22s ease var(--xd,2.3s),transform .26s cubic-bezier(.34,1.56,.64,1) var(--xd,2.3s),background .2s ease}
+.overlay-menu.open .ov-x:hover{background:#d32f2f;transform:scale(1.1) rotate(0deg);transition-delay:0s !important}
 
 /* =========================================================
    MEDIA QUERY RESPONSIVE TABLET (769px - 1024px)
@@ -747,22 +666,6 @@ body.menu-locked #container{overflow:hidden}
   }
 
   .overlay-menu { display: none !important; }
-
-  .hero-text { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; margin-top: 6px; }
-  .hero-title { font-size: 22px !important; line-height: 1.3 !important; text-align: left !important; }
-  .hero-quote { width: 100% !important; margin-top: 16px; gap: 10px; }
-  .hero-quote img { width: 36px; height: 30px; margin-top: -2px; }
-  .hero-quote p { width: 100% !important; font-size: 13.5px !important; line-height: 1.65 !important; text-align: justify !important; text-justify: inter-word !important; text-align-last: left !important; hyphens: auto !important; overflow-wrap: break-word !important; }
-  .hero-actions { width: 100% !important; margin-left: 0 !important; margin-top: 20px; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px; }
-  .btn-image { width: 100%; justify-content: center !important; padding: 0 12px !important; height: 42px; border-radius: 10px; overflow: hidden; }
-  .btn-image span { font-size: 13.5px !important; }
-  .hero-marquee { width: 100% !important; margin-left: 0 !important; margin-top: 18px; }
-
-  .hero-photos { position: relative !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; margin-top: 22px; }
-  .photo-card { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; top: 0 !important; left: 0 !important; }
-  .photo-card::before { top: 8px; left: -8px; border-radius: 14px; }
-  .photo-frame { padding: 6px; border-radius: 14px; }
-  .photo-frame img { width: 100% !important; height: 100% !important; border-radius: 10px; }
 }
 </style>
 </head>
@@ -771,7 +674,7 @@ body.menu-locked #container{overflow:hidden}
   <div id="wrapper">
     <div id="content">
 
-      <!-- ============ HERO ============ -->
+      <!-- ============ HEADER & OVERLAY ============ -->
       <div class="slide" data-slide>
         <div class="hero-dim">
           <header class="site-header">
@@ -793,39 +696,6 @@ body.menu-locked #container{overflow:hidden}
               <span></span>
             </button>
           </header>
-
-          <div class="hero-text">
-            <h1 class="hero-title">Satu Wadah untuk Perjalanan<br>Gagasan dan Berbagai Karya</h1>
-            <div class="hero-quote">
-              <img src="Tanda Kutip Biru Mengilap.png" alt="" loading="eager" decoding="sync">
-              <p><span translate="no">INFOTRINK</span> menghimpun informasi dan dokumentasi di beragam bidang, dirangkum mulai dari awal mula, perencanaan, sampai perwujudan dan pengembangannya — semuanya tertata rapi dan terus diperbarui, sehingga perjalanan di balik setiap gagasan dan karya dapat dikenali dengan jelas.</p>
-            </div>
-            <div class="hero-actions">
-              <span class="btn-image btn-telusuri" aria-disabled="true"><img src="button2 (1).png" alt="" loading="eager" decoding="sync"><span>Telusuri</span></span>
-              <span class="btn-image btn-kenali" aria-disabled="true"><img src="button1 (1).png" alt="" loading="eager" decoding="sync"><span>Kenali</span></span>
-            </div>
-            <div class="hero-marquee" aria-label="Instagram @jri_munawar, Twitter @Jri_munawar, Bagian dari jaringan JRI MUNAWAR GROUP">
-              <div class="hero-marquee-inner">
-                <span class="hm-group">
-                  <span class="hm-item"><span class="hm-text">Instagram @jri_munawar</span><span class="hm-dot">•</span></span>
-                  <span class="hm-item"><span class="hm-text">Twitter @Jri_munawar</span><span class="hm-dot">•</span></span>
-                  <span class="hm-item"><span class="hm-text">Bagian dari jaringan JRI MUNAWAR GROUP</span><span class="hm-dot">•</span></span>
-                </span>
-                <span class="hm-group" aria-hidden="true">
-                  <span class="hm-item"><span class="hm-text">Instagram @jri_munawar</span><span class="hm-dot">•</span></span>
-                  <span class="hm-item"><span class="hm-text">Twitter @Jri_munawar</span><span class="hm-dot">•</span></span>
-                  <span class="hm-item"><span class="hm-text">Bagian dari jaringan JRI MUNAWAR GROUP</span><span class="hm-dot">•</span></span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-photos">
-            <div class="photo-card photo-tl"><div class="photo-frame"><img src="Logo 3D Glossy INFOTRINK Kuning Biru (1).png" alt="Logo INFOTRINK" loading="eager" fetchpriority="high" decoding="sync"></div></div>
-            <div class="photo-card photo-tr"><div class="photo-frame"><img src="slide/hero_4_narasumber.jpg" alt="Narasumber menyampaikan penjelasan saat sesi wawancara" width="240" height="240" loading="eager" fetchpriority="high" decoding="sync"></div></div>
-            <div class="photo-card photo-bl"><div class="photo-frame"><img src="slide/hero_berbagi_sesama.jpg" alt="Relawan menyerahkan bantuan kepada warga dalam kegiatan berbagi bersama" width="240" height="240" loading="eager" fetchpriority="high" decoding="sync"></div></div>
-            <div class="photo-card photo-br"><div class="photo-frame"><img src="slide/hero_pembangunan.jpg" alt="Petugas memeriksa denah pembangunan di lokasi proyek konstruksi" width="240" height="240" loading="eager" fetchpriority="high" decoding="sync"></div></div>
-          </div>
         </div>
 
         <div class="overlays" data-overlays></div>
