@@ -3,21 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mengenal INFOTRINK — Infotrink</title>
-<meta name="description" content="Mengenal INFOTRINK — identitas dasar, peran, dan ruang lingkup INFOTRINK sebagai wadah informasi dan dokumentasi perjalanan gagasan serta karya.">
+<title>Profil Singkat — INFOTRINK</title>
+<meta name="description" content="Profil Singkat INFOTRINK: identitas arsip, latar belakang penyusunan, batas tanggung jawab, standar pencatatan, dan arah pembaruan.">
 <meta name="theme-color" content="#81F6EF">
 <link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" sizes="any">
-<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="32x32">
-<link rel="icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png">
-<link rel="preload" as="image" href="Logo 3D Glossy INFOTRINK Kuning Biru (1).png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ VARIABEL & DASAR ============ */
 :root{
   --teal-deep:#0B3B3A;
   --teal:#0B6E6A;
@@ -25,254 +20,61 @@
   --cyan:#81F6EF;
   --gold:#D9B45B;
   --ink:#1F2937;
+  --paper:#F5F8F8;
+  --line:rgba(11,59,58,.15);
   --font:'Open Sans','Segoe UI',Tahoma,sans-serif;
   --bg-grad:linear-gradient(180deg,#81F6EF 0%,#9CF4ED 22%,#B2FBF6 45%,#CFFCF6 68%,#E1FFFD 88%,#E8FEFC 100%);
 }
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%}
-body{
-  font-family:var(--font);
-  background:var(--bg-grad);
-  background-attachment:fixed;
-  color:var(--teal-deep);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow:hidden;
-}
-#container{
-  position:fixed;
-  inset:0;
-  overflow-y:auto;
-  overflow-x:hidden;
-  scrollbar-gutter:stable;
-  background:var(--bg-grad);
-}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--cyan);color:var(--teal-deep);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+#container{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;background:var(--bg-grad)}
 body.menu-locked #container{overflow:hidden}
-#wrapper{
-  width:100%;
-  min-height:100vh;
-  position:relative;
-  overflow:hidden;
-  background:transparent;
-}
-#content{
-  position:absolute;
-  top:0;
-  left:0;
-  width:1280px;
-  min-height:100%;
-  transform-origin:top left;
-}
+#wrapper{width:100%;position:relative;overflow:hidden;background:#0B3B3A}
+#content{position:absolute;top:0;left:0;width:1280px;transform-origin:top left}
 
-/* Tombol Hamburger & Drawer Mobile (sembunyi di Desktop) */
+@keyframes marqueeFoot{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
 .mob-menu-toggle{display:none}
 .mob-drawer{display:none}
 
-/* ============ SLIDE / HEADER ============ */
-.slide{
-  position:relative;
-  width:1280px;
-  min-height:100vh;
-  height:auto;
-  overflow:hidden;
-  background:transparent;
-}
+/* ============ TOP BAR & OVERLAY (DIPERTAHANKAN) ============ */
+.top-stage{position:relative;width:1280px;min-height:132px;background:var(--bg-grad);border-bottom:1px solid rgba(11,59,58,.14)}
 .hero-dim{transition:opacity .35s ease}
-.slide.menu-open .hero-dim{opacity:.18;pointer-events:none}
-
-.site-header{position:absolute;top:32px;left:70px;right:70px;display:flex;align-items:center;justify-content:space-between;z-index:10;gap:16px}
-.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.6);text-decoration:none;cursor:pointer;flex-shrink:0}
+.top-stage.menu-open .hero-dim{opacity:.18;pointer-events:none}
+.site-header{position:relative;padding:28px 70px 26px;display:flex;align-items:center;justify-content:space-between;z-index:10;gap:16px}
+.logo-pill{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.12);border:1px solid rgba(255,255,255,.65);text-decoration:none;cursor:pointer;flex-shrink:0}
 .logo-pill .icon{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(11,59,58,.15))}
 .logo-pill .text{width:125px;height:40px;object-fit:contain}
-.site-nav{display:flex;align-items:center;gap:24px;padding:10px 24px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
+.site-nav{display:flex;align-items:center;gap:24px;padding:10px 24px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 4px 16px rgba(11,59,58,.10)}
 .nav-link{font-size:13.5px;font-weight:600;color:var(--teal-deep);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;letter-spacing:.15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;transition:color .2s,border-color .2s;white-space:nowrap}
 .nav-link:hover{color:var(--teal)}
 .nav-link.on{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
 
-/* ============ DAFTAR ISI OVERLAY (DESKTOP) ============ */
-.overlay-menu{
-  position:absolute;
-  inset:0;
-  visibility:hidden;
-  pointer-events:none;
-  z-index:25;
-  transition:visibility 0s linear 1.60s;
-}
-.overlay-menu.open{
-  visibility:visible;
-  transition-delay:0s;
-}
-.overlay-menu.open .ov-box,
-.overlay-menu.open .ov-x{
-  pointer-events:auto;
-}
-
+/* Overlay Daftar Isi Desktop (persis dipertahankan) */
+.overlay-menu{position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:25;transition:visibility 0s linear 1.60s}
+.overlay-menu.open{visibility:visible;transition-delay:0s}
+.overlay-menu.open .ov-box,.overlay-menu.open .ov-x{pointer-events:auto}
 .ov-svg{position:absolute;inset:0;pointer-events:none;z-index:22}
-
-.ov-dot-start{
-  fill:var(--teal);
-  opacity:0;
-  transform:scale(0);
-  transform-origin:center;
-  transform-box:fill-box;
-  transition:opacity .18s ease 1.38s, transform .18s ease 1.38s;
-}
-.ov-bead{
-  fill:var(--teal);
-  stroke:var(--teal-deep);
-  stroke-width:1.5;
-  opacity:0;
-  transform:scale(0);
-  transform-origin:center;
-  transform-box:fill-box;
-  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
-}
-.ov-ring{
-  fill:none;
-  stroke:var(--teal-deep);
-  stroke-width:2;
-  opacity:0;
-  transform:scale(.4);
-  transform-origin:center;
-  transform-box:fill-box;
-  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
-}
-.ov-halo{
-  fill:var(--teal);
-  opacity:0;
-  transform:scale(.4);
-  transform-origin:center;
-  transform-box:fill-box;
-  transition:opacity .16s ease 1.00s, transform .16s ease 1.00s;
-}
-.ov-accent{
-  stroke:var(--teal);
-  stroke-width:3;
-  fill:none;
-  stroke-linecap:round;
-  stroke-dasharray:1;
-  stroke-dashoffset:1;
-  transition:stroke-dashoffset .18s cubic-bezier(.4,0,.2,1) 1.00s;
-}
-.ov-line{
-  stroke:var(--teal);
-  stroke-width:3;
-  fill:none;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  stroke-dasharray:1;
-  stroke-dashoffset:1;
-  transition:stroke-dashoffset .30s cubic-bezier(.4,0,.2,1) 1.12s;
-}
-.ov-box{
-  position:absolute;
-  left:60px;
-  top:124px;
-  width:1160px;
-  height:auto;
-  max-height:564px;
-  overflow:hidden;
-  background:rgba(255,255,255,.98);
-  border:1px solid rgba(11,110,106,.18);
-  border-top:none;
-  border-radius:0 0 22px 22px;
-  box-shadow:0 18px 48px rgba(11,59,58,0.22);
-  z-index:15;
-  padding:26px 34px 30px;
-  opacity:0;
-  transform:scaleY(0.02) translateY(-4px);
-  transform-origin:center top;
-  transition:transform .36s cubic-bezier(.55,.06,.68,.19) .62s, opacity .16s ease .82s;
-}
-.ov-head{
-  padding-right:56px;
-  opacity:0;
-  transform:translateY(10px);
-  transition:opacity .18s ease .42s, transform .18s ease .42s;
-}
+.ov-dot-start{fill:var(--teal);opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;transition:opacity .18s ease 1.38s,transform .18s ease 1.38s}
+.ov-bead{fill:var(--teal);stroke:var(--teal-deep);stroke-width:1.5;opacity:0;transform:scale(0);transform-origin:center;transform-box:fill-box;transition:opacity .16s ease 1.00s,transform .16s ease 1.00s}
+.ov-ring{fill:none;stroke:var(--teal-deep);stroke-width:2;opacity:0;transform:scale(.4);transform-origin:center;transform-box:fill-box;transition:opacity .16s ease 1.00s,transform .16s ease 1.00s}
+.ov-halo{fill:var(--teal);opacity:0;transform:scale(.4);transform-origin:center;transform-box:fill-box;transition:opacity .16s ease 1.00s,transform .16s ease 1.00s}
+.ov-accent{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .18s cubic-bezier(.4,0,.2,1) 1.00s}
+.ov-line{stroke:var(--teal);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .30s cubic-bezier(.4,0,.2,1) 1.12s}
+.ov-box{position:absolute;left:60px;top:124px;width:1160px;height:auto;max-height:564px;overflow:hidden;background:rgba(255,255,255,.98);border:1px solid rgba(11,110,106,.18);border-top:none;border-radius:0 0 22px 22px;box-shadow:0 18px 48px rgba(11,59,58,0.22);z-index:15;padding:26px 34px 30px;opacity:0;transform:scaleY(0.02) translateY(-4px);transform-origin:center top;transition:transform .36s cubic-bezier(.55,.06,.68,.19) .62s,opacity .16s ease .82s}
+.ov-head{padding-right:56px;opacity:0;transform:translateY(10px);transition:opacity .18s ease .42s,transform .18s ease .42s}
 .ov-h2{font-size:26px;font-weight:800;color:var(--teal-deep);margin:0;letter-spacing:-.3px;line-height:1.25;word-spacing:.12em}
 .ov-desc{font-size:14.5px;color:var(--teal-soft);margin:6px 0 0;font-weight:500;line-height:1.5;word-spacing:.06em}
-.ov-divider{
-  height:2px;
-  background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.12));
-  margin:14px 0 18px;
-  opacity:0;
-  transform:scaleX(0);
-  transform-origin:left center;
-  transition:opacity .16s ease .30s, transform .18s ease .30s;
-}
-.ov-cards{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:14px;
-}
-.ov-card{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  padding:16px 19px;
-  background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);
-  border-radius:14px;
-  border:1px solid rgba(11,110,106,.16);
-  box-shadow:0 4px 14px rgba(11,59,58,.05);
-  opacity:0;
-  transform:translateY(16px) scale(.97);
-  transition:opacity .18s ease var(--dc, 0s), transform .2s ease var(--dc, 0s), border-color .2s ease, box-shadow .2s ease;
-  cursor:default;
-}
-.ov-card.is-current{
-  background:linear-gradient(145deg,#0B3B3A 0%,#0E5C58 100%);
-  border-color:var(--cyan);
-  box-shadow:0 8px 22px rgba(11,59,58,.2);
-}
-.ov-card.is-current .ov-num{
-  color:var(--cyan);
-  background:rgba(129,246,239,.16);
-}
-.ov-card.is-current .ov-title{
-  color:#fff;
-}
-.ov-card.is-current .ov-status{
-  background:var(--cyan);
-  color:var(--teal-deep);
-  opacity:1;
-}
-.ov-card:hover{
-  transform:translateY(-3px) scale(1);
-  box-shadow:0 10px 24px rgba(11,59,58,.13);
-  border-color:var(--teal);
-  transition-delay:0s !important;
-}
+.ov-divider{height:2px;background:linear-gradient(90deg,var(--teal),rgba(11,110,106,.12));margin:14px 0 18px;opacity:0;transform:scaleX(0);transform-origin:left center;transition:opacity .16s ease .30s,transform .18s ease .30s}
+.ov-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ov-card{display:flex;flex-direction:column;justify-content:space-between;padding:16px 19px;background:linear-gradient(145deg,#F3FBF9 0%,#E0F4EE 100%);border-radius:14px;border:1px solid rgba(11,110,106,.16);box-shadow:0 4px 14px rgba(11,59,58,.05);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .18s ease var(--dc,0s),transform .2s ease var(--dc,0s),border-color .2s ease,box-shadow .2s ease;cursor:default}
+.ov-card:hover{transform:translateY(-3px) scale(1);box-shadow:0 10px 24px rgba(11,59,58,.13);border-color:var(--teal);transition-delay:0s !important}
 .ov-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .ov-num{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal);background:rgba(11,110,106,.11);padding:3px 9px;border-radius:6px;letter-spacing:.6px}
 .ov-title{font-size:15.5px;font-weight:700;color:var(--teal-deep);min-height:38px;line-height:1.38;margin-bottom:12px;display:flex;align-items:center;word-spacing:.14em;letter-spacing:.01em}
-.ov-title [translate="no"]{margin:0 2px}
-.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;opacity:.75;cursor:default;user-select:none}
-
-.ov-x{
-  position:absolute;
-  left:1162px;
-  top:144px;
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:var(--teal-deep);
-  color:#fff;
-  border:none;
-  font-family:var(--font);
-  font-size:15px;
-  font-weight:700;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:20;
-  opacity:0;
-  transform:scale(0) rotate(-90deg);
-  box-shadow:0 4px 12px rgba(11,59,58,.25);
-  transition:opacity .16s ease 0s, transform .18s ease 0s, background .2s ease;
-}
-
+.ov-status{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--teal);color:#fff;border-radius:999px;font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.3px;width:fit-content;opacity:.75;user-select:none}
+.ov-x{position:absolute;left:1162px;top:144px;width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;border:none;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:20;opacity:0;transform:scale(0) rotate(-90deg);box-shadow:0 4px 12px rgba(11,59,58,.25);transition:opacity .16s ease 0s,transform .18s ease 0s,background .2s ease}
 .overlay-menu.open .ov-dot-start{opacity:1;transform:scale(1);transition:opacity .18s ease .05s,transform .18s cubic-bezier(.34,1.56,.64,1) .05s}
 .overlay-menu.open .ov-line{stroke-dashoffset:0;transition:stroke-dashoffset .34s cubic-bezier(.4,0,.2,1) .27s}
 .overlay-menu.open .ov-bead{opacity:1;transform:scale(1);transition:opacity .18s ease .63s,transform .22s cubic-bezier(.34,1.56,.64,1) .63s}
@@ -286,453 +88,199 @@ body.menu-locked #container{overflow:hidden}
 .overlay-menu.open .ov-x{opacity:1;transform:scale(1) rotate(0deg);transition:opacity .22s ease var(--xd,2.3s),transform .26s cubic-bezier(.34,1.56,.64,1) var(--xd,2.3s),background .2s ease}
 .overlay-menu.open .ov-x:hover{background:#d32f2f;transform:scale(1.1) rotate(0deg);transition-delay:0s !important}
 
-/* =========================================================
-   MEDIA QUERY RESPONSIVE TABLET (769px - 1024px)
-   ========================================================= */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .site-header{left:36px;right:36px;top:24px;gap:12px}
-  .site-nav{gap:18px;padding:8px 16px;flex-wrap:wrap;justify-content:center}
-  .nav-link{font-size:12.5px}
-}
+/* ============ DESAIN BARU HALAMAN PROFIL SINGKAT (EDITORIAL BROADSHEET) ============ */
+.page-shell{width:1280px;background:#F4F8F8;color:var(--teal-deep)}
 
-/* =========================================================
-   MEDIA QUERY RESPONSIVE HP & LAYAR KECIL (<= 768px)
-   ========================================================= */
-@media (max-width: 768px) {
-  body { overflow: auto !important; overflow-x: hidden !important; }
-  body.mob-drawer-open { overflow: hidden !important; }
-  #container { position: relative !important; inset: auto !important; height: auto !important; min-height: 100vh !important; overflow: visible !important; overflow-x: hidden !important; }
-  #wrapper { height: auto !important; min-height: 100vh !important; overflow: visible !important; overflow-x: hidden !important; background: transparent !important; }
-  #content { position: relative !important; width: 100% !important; transform: none !important; zoom: 1 !important; }
+/* 1. Split Masthead */
+.masthead{display:grid;grid-template-columns:1.35fr .65fr;background:#092F2E;color:#fff;border-bottom:4px solid var(--gold)}
+.masthead-main{padding:54px 64px 50px 72px;border-right:1px solid rgba(129,246,239,.16)}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+.crumb span.sep{opacity:.45}
+.masthead-main h1{margin:0 0 16px;font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.5px}
+.masthead-main .lead{margin:0;font-size:16.5px;line-height:1.82;color:rgba(255,255,255,.86);text-align:justify}
+.masthead-aside{padding:54px 48px 50px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#0E4543 0%,#072524 100%)}
+.doc-code{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.meta-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.meta-list li{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:flex;flex-direction:column;gap:3px}
+.meta-list .k{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,.58);font-weight:700}
+.meta-list .v{font-size:13.5px;font-weight:700;color:#fff}
 
-  .slide { width: 100% !important; height: auto !important; min-height: 100vh !important; padding: 16px 16px 32px !important; overflow: visible !important; background: transparent !important; }
+/* 2. Bilah Indeks Bab */
+.chapter-strip{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}
+.ch-link{padding:15px 18px;text-decoration:none;color:var(--teal-deep);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;transition:background .2s,color .2s}
+.ch-link:last-child{border-right:none}
+.ch-link:hover{background:#EAF6F4}
+.ch-link .num{font-size:10.5px;font-weight:800;color:var(--teal);letter-spacing:1.4px}
+.ch-link .lbl{font-size:13px;font-weight:700}
 
-  .site-header {
-    position: relative !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 12px;
-    padding: 0 !important;
-    margin-bottom: 22px;
-  }
-  .logo-pill {
-    padding: 6px 16px 6px 8px;
-    gap: 8px;
-    height: 46px;
-    align-items: center;
-  }
-  .logo-pill .icon { width: 32px; height: 32px; }
-  .logo-pill .text { width: 96px; height: 28px; }
-  .site-nav { display: none !important; }
+/* 3. Bab 01: Lembar Identitas & Tesis Ringkas */
+.band-identity{padding:64px 72px;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:320px 1fr;gap:52px;align-items:start}
+.chapter-tag{font-size:11.5px;font-weight:800;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+.chapter-title{margin:0 0 12px;font-size:26px;font-weight:800;line-height:1.25;color:var(--teal-deep)}
+.chapter-note{margin:0;font-size:13.5px;line-height:1.7;color:var(--teal-soft)}
+.folio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.folio-box{background:#F6FAFA;border:1px solid var(--line);border-top:3px solid var(--teal);padding:24px 26px}
+.folio-box h3{margin:0 0 10px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--teal-deep)}
+.folio-box p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink);text-align:justify}
 
-  .mob-menu-toggle {
-    display: inline-flex !important;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(11,110,106,.18);
-    box-shadow: 0 4px 16px rgba(11,59,58,.14);
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-    transition: transform .2s ease, background .2s ease;
-  }
-  .mob-menu-toggle:active { transform: scale(.93); }
-  .mob-menu-toggle span {
-    display: block;
-    width: 20px;
-    height: 2.5px;
-    border-radius: 99px;
-    background: var(--teal-deep);
-    transition: transform .25s ease, opacity .2s ease;
-  }
+/* 4. Bab 02: Alasan Pembentukan (Dwi-Kolom Garis Tepi) */
+.band-rationale{padding:64px 72px;background:#F4F8F8;border-bottom:1px solid var(--line)}
+.band-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:34px;padding-bottom:20px;border-bottom:2px solid var(--teal-deep)}
+.band-head h2{margin:0;font-size:28px;font-weight:800;line-height:1.2}
+.band-head .idx{font-size:36px;font-weight:800;color:rgba(11,59,58,.18);line-height:1}
+.rationale-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.prose-stack p{margin:0 0 18px;font-size:15.5px;line-height:1.9;color:var(--ink);text-align:justify}
+.prose-stack p:last-child{margin-bottom:0}
+.aside-ledger{background:#0B3B3A;color:#fff;padding:30px 32px;border-left:6px solid var(--gold)}
+.aside-ledger .tag{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.aside-ledger h3{margin:0 0 14px;font-size:19px;font-weight:800;line-height:1.35}
+.aside-ledger p{margin:0 0 14px;font-size:13.8px;line-height:1.78;color:rgba(255,255,255,.86);text-align:justify}
+.aside-ledger p:last-child{margin-bottom:0}
 
-  /* ================= DRAWER DAFTAR ISI & SUB-MENU HP ================= */
-  .mob-drawer {
-    display: flex !important;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 16px 14px;
-    background: rgba(11,59,58,.62);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity .26s ease, visibility 0s linear .26s;
-  }
-  .mob-drawer.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: opacity .26s ease, visibility 0s linear 0s;
-  }
-  .mob-drawer-panel {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    background: #ffffff;
-    border-radius: 24px;
-    box-shadow: 0 24px 60px rgba(6,34,33,.38);
-    border: 1px solid rgba(11,110,106,.16);
-    transform: translateY(18px) scale(.97);
-    transition: transform .3s cubic-bezier(.22,1,.36,1);
-  }
-  .mob-drawer.open .mob-drawer-panel {
-    transform: translateY(0) scale(1);
-  }
+/* 5. Bab 03: Batas Tanggung Jawab (Matriks 3 Pilar) */
+.band-bounds{padding:64px 72px;background:#fff;border-bottom:1px solid var(--line)}
+.bounds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:#fff}
+.bound-cell{padding:30px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.bound-cell:last-child{border-right:none}
+.bound-cell .code{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--teal);background:#E8F5F3;padding:4px 10px;width:fit-content}
+.bound-cell h3{margin:0;font-size:18px;font-weight:800;color:var(--teal-deep)}
+.bound-cell p{margin:0;font-size:14.2px;line-height:1.82;color:var(--ink);text-align:justify}
 
-  .mob-dr-head {
-    background: linear-gradient(135deg, #0B3B3A 0%, #0E5E5A 100%);
-    padding: 18px 18px 16px;
-    color: #fff;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 3px solid var(--cyan);
-  }
-  .mob-dr-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex: 1;
-  }
-  .mob-dr-brand img {
-    width: 34px;
-    height: 34px;
-    object-fit: contain;
-    background: #fff;
-    border-radius: 50%;
-    padding: 3px;
-    flex-shrink: 0;
-  }
-  .mob-dr-head-text { min-width: 0; flex: 1; }
-  .mob-dr-eyebrow {
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    color: var(--cyan);
-    text-transform: uppercase;
-    display: block;
-    line-height: 1.25;
-    margin-bottom: 2px;
-  }
-  .mob-dr-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: #fff;
-    margin: 0;
-    line-height: 1.25;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .mob-dr-close {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.28);
-    background: rgba(255,255,255,.14);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background .2s ease;
-  }
-  .mob-dr-close:active { background: #d32f2f; }
+/* 6. Bab 04: Standar Catatan (Tabel Spesifikasi Editorial) */
+.band-standards{padding:64px 72px;background:#EAF2F1;border-bottom:1px solid var(--line)}
+.std-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+.std-table th{background:#0B3B3A;color:#fff;text-align:left;padding:15px 22px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.std-table td{padding:18px 22px;border-top:1px solid var(--line);font-size:14.2px;line-height:1.75;color:var(--ink);vertical-align:top}
+.std-table td:first-child{width:240px;font-weight:800;color:var(--teal-deep)}
+.std-table td:nth-child(2){width:170px;font-weight:700;color:var(--teal)}
 
-  .mob-dr-body { padding: 18px 16px 20px; }
+/* 7. Bab 05: Arah Pembaruan & Penutup */
+.band-horizon{padding:64px 72px;background:#fff;display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center}
+.horizon-copy p{margin:0 0 16px;font-size:15.5px;line-height:1.88;color:var(--ink);text-align:justify}
+.horizon-copy p:last-child{margin-bottom:0}
+.horizon-stamp{border:2px solid var(--teal-deep);padding:30px;background:#F6FAFA}
+.horizon-stamp .top{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--teal);text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.horizon-stamp .big{font-size:21px;font-weight:800;line-height:1.3;margin:0 0 12px;color:var(--teal-deep)}
+.horizon-stamp .txt{font-size:13.5px;line-height:1.72;color:#3A5A58;margin:0;text-align:justify}
 
-  .mob-menu-intro {
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--teal-soft);
-    margin: 0 0 14px;
-    font-weight: 500;
-    text-align: left;
-  }
-  .mob-menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-    align-items: stretch;
-  }
-  .mob-menu-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    min-height: 124px;
-    padding: 13px 12px 12px;
-    border-radius: 16px;
-    border: 1px solid rgba(11,110,106,.16);
-    text-align: left;
-    cursor: pointer;
-    overflow: hidden;
-    font-family:var(--font);
-    box-shadow: 0 4px 12px rgba(11,59,58,.06);
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .mob-menu-card:active { transform: scale(.97); }
-  .mob-menu-card::after {
-    content: "";
-    position: absolute;
-    right: -18px;
-    bottom: -18px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    opacity: .16;
-    pointer-events: none;
-  }
-  .mob-menu-card--1 { background: linear-gradient(145deg,#F0FAF8,#D8F3EC); border-top: 3px solid #0B3B3A; }
-  .mob-menu-card--1::after { background: #0B3B3A; }
-  .mob-menu-card--2 { background: linear-gradient(145deg,#EDF8F7,#D5EFEA); border-top: 3px solid #0B6E6A; }
-  .mob-menu-card--2::after { background: #0B6E6A; }
-  .mob-menu-card--3 { background: linear-gradient(145deg,#F3F8FB,#DCEAF4); border-top: 3px solid #1E5F74; }
-  .mob-menu-card--3::after { background: #1E5F74; }
-  .mob-menu-card--4 { background: linear-gradient(145deg,#F8F6EE,#ECE5CD); border-top: 3px solid #B68F34; }
-  .mob-menu-card--4::after { background: #B68F34; }
-  .mob-menu-card--5 { background: linear-gradient(145deg,#F2F6F5,#DCE6E4); border-top: 3px solid #2A5C5A; }
-  .mob-menu-card--5::after { background: #2A5C5A; }
-  .mob-menu-card--6 { background: linear-gradient(145deg,#EEF7FA,#D6EAF2); border-top: 3px solid #0F766E; }
-  .mob-menu-card--6::after { background: #0F766E; }
+/* ============ FOOTER (DIPERTAHANKAN) ============ */
+.sec-footer{position:relative;background:linear-gradient(180deg,var(--teal-deep),var(--teal) 60%,var(--teal-deep));overflow:hidden}
+.sec-footer .blob{position:absolute;border-radius:50%}
+.sec-footer .b1{top:-150px;right:-150px;width:400px;height:400px;background:rgba(129,246,239,.08)}
+.sec-footer .b2{bottom:-100px;left:-100px;width:300px;height:300px;background:rgba(129,246,239,.06)}
+.sec-footer .b3{top:40%;left:35%;width:150px;height:150px;background:rgba(129,246,239,.04)}
+.footer-marquee{display:block;max-width:829px;margin-bottom:18px;padding:11px 0;background:rgba(129,246,239,.08);border-radius:999px;border:1px solid rgba(129,246,239,.25);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent);mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent)}
+.fm-inner{display:inline-flex;align-items:center;animation:marqueeFoot 26s linear infinite;will-change:transform}
+.fm-group{display:inline-flex;align-items:center}
+.fm-item{display:inline-flex;align-items:center}
+.fm-text{font-size:13px;font-weight:700;letter-spacing:2.5px;color:#FFFFFF;padding:0 20px;white-space:nowrap}
+.fm-dot{color:rgba(255,255,255,.6);font-size:11px}
+.footer-main{position:relative;padding:30px 80px 24px}
+.footer-main .row{display:flex;align-items:flex-start;justify-content:space-between;gap:60px}
+.footer-main .lead{flex:1;min-width:0;max-width:829px}
+.footer-main h2{font-size:22px;font-weight:800;color:#fff;margin:0 0 16px;letter-spacing:.2px;line-height:1.35;text-transform:uppercase}
+.footer-main p{font-size:16px;line-height:1.7;color:rgba(255,255,255,.85);margin:0;text-align:justify}
+.footer-ctas{display:flex;flex-direction:column;gap:14px;min-width:220px}
+.cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;background:#FDEEC5;color:var(--teal-deep);border:2px solid var(--teal-deep);border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);letter-spacing:.3px;white-space:nowrap;cursor:default;user-select:none;opacity:.85}
+.cta-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.3px;white-space:nowrap;cursor:default;user-select:none;opacity:.85}
+.footer-cols{position:relative;padding:32px 80px 24px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:8px 16px 8px 10px;background:rgba(255,255,255,.92);border-radius:999px;width:fit-content;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.footer-brand img.icon{width:34px;height:34px;object-fit:contain;flex-shrink:0}
+.footer-brand img.text{width:116px;height:34px;object-fit:contain;flex-shrink:0}
+.footer-desc{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.78);margin:0 0 16px;text-align:justify}
+.footer-tags{display:flex;gap:8px;flex-wrap:wrap}
+.footer-tags .ftag{font-size:10px;font-weight:700;color:#fff;padding:4px 10px;border-radius:6px;letter-spacing:.4px}
+.footer-tags .ftag-m{background:rgba(129,246,239,.16);border:1px solid rgba(129,246,239,.4)}
+.footer-tags .ftag-p{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.footer-tags .ftag-pe{background:rgba(217,180,91,.22);border:1px solid rgba(217,180,91,.5)}
+.footer-tags .ftag-l{background:rgba(11,110,106,.45);border:1px solid rgba(129,246,239,.3)}
+.footer-cols h4{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:1.2px;margin:0 0 16px}
+.footer-cols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.footer-cols ul a{font-size:13px;color:rgba(255,255,255,.82);text-decoration:none;transition:color .2s ease}
+.footer-cols ul a:hover{color:var(--cyan)}
+.footer-cols ul span.footer-static{font-size:13px;color:rgba(255,255,255,.72);cursor:default;user-select:none}
+.footer-bottom{position:relative;padding:18px 80px;background:rgba(0,0,0,.25);display:flex;align-items:center;gap:28px}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.55;flex:1;min-width:0}
+.footer-rule{width:1px;align-self:stretch;background:rgba(129,246,239,.2);flex-shrink:0}
+.footer-legal{display:flex;gap:12px;font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.3px;flex-shrink:0;white-space:nowrap}
 
-  .mob-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 10px;
-  }
-  .mob-card-num {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: .8px;
-    line-height: 1.2;
-    color: var(--teal-deep);
-    background: rgba(255,255,255,.78);
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1px solid rgba(11,59,58,.1);
-  }
-  .mob-card-ico {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-    background: rgba(11,59,58,.08);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--teal-deep);
-    flex-shrink: 0;
-  }
-  .mob-card-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--teal-deep);
-    line-height: 1.32;
-    margin-bottom: 8px;
-    position: relative;
-    z-index: 1;
-    overflow-wrap: break-word;
-    word-spacing:.12em;
-  }
-  .mob-card-meta {
-    font-size: 10.5px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--teal);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: auto;
-    position: relative;
-    z-index: 1;
-  }
+/* ============ RESPONSIVE HP (<= 768px) — DRAWER DIPERTAHANKAN ============ */
+@media (max-width:768px){
+  body{overflow:auto !important;overflow-x:hidden !important}
+  body.mob-drawer-open{overflow:hidden !important}
+  #container{position:relative !important;inset:auto !important;height:auto !important;min-height:100vh !important;overflow:visible !important;overflow-x:hidden !important}
+  #wrapper{height:auto !important;overflow:visible !important;overflow-x:hidden !important}
+  #content{position:relative !important;width:100% !important;transform:none !important;zoom:1 !important}
+  .top-stage{width:100% !important;min-height:auto !important}
+  .site-header{padding:16px !important}
+  .logo-pill{padding:6px 16px 6px 8px;gap:8px;height:46px}
+  .logo-pill .icon{width:32px;height:32px}
+  .logo-pill .text{width:96px;height:28px}
+  .site-nav,.overlay-menu{display:none !important}
+  .mob-menu-toggle{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(11,110,106,.18);box-shadow:0 4px 16px rgba(11,59,58,.14);cursor:pointer;flex-shrink:0;padding:0}
+  .mob-menu-toggle span{display:block;width:20px;height:2.5px;border-radius:99px;background:var(--teal-deep)}
 
-  .mob-sub-view { display: none; }
-  .mob-sub-view.active { display: block; animation: mobFadeSlide .25s ease forwards; }
-  .mob-main-view.hidden { display: none; }
+  .mob-drawer{display:flex !important;position:fixed;inset:0;z-index:9999;align-items:flex-start;justify-content:center;padding:16px 14px;background:rgba(11,59,58,.62);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility 0s linear .26s}
+  .mob-drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .26s ease,visibility 0s linear 0s}
+  .mob-drawer-panel{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(6,34,33,.38);border:1px solid rgba(11,110,106,.16);transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .mob-drawer.open .mob-drawer-panel{transform:translateY(0) scale(1)}
+  .mob-dr-head{background:linear-gradient(135deg,#0B3B3A 0%,#0E5E5A 100%);padding:18px 18px 16px;color:#fff;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--cyan)}
+  .mob-dr-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .mob-dr-brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex-shrink:0}
+  .mob-dr-head-text{min-width:0;flex:1}
+  .mob-dr-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:1.8px;color:var(--cyan);text-transform:uppercase;display:block;line-height:1.25;margin-bottom:2px}
+  .mob-dr-title{font-size:16px;font-weight:800;color:#fff;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mob-dr-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .mob-dr-body{padding:18px 16px 20px}
+  .mob-menu-intro{font-size:12.5px;line-height:1.55;color:var(--teal-soft);margin:0 0 14px;font-weight:500}
+  .mob-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .mob-menu-card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-height:124px;padding:13px 12px 12px;border-radius:16px;border:1px solid rgba(11,110,106,.16);text-align:left;cursor:pointer;overflow:hidden;font-family:var(--font);box-shadow:0 4px 12px rgba(11,59,58,.06)}
+  .mob-menu-card--1{background:linear-gradient(145deg,#F0FAF8,#D8F3EC);border-top:3px solid #0B3B3A}
+  .mob-menu-card--2{background:linear-gradient(145deg,#EDF8F7,#D5EFEA);border-top:3px solid #0B6E6A}
+  .mob-menu-card--3{background:linear-gradient(145deg,#F3F8FB,#DCEAF4);border-top:3px solid #1E5F74}
+  .mob-menu-card--4{background:linear-gradient(145deg,#F8F6EE,#ECE5CD);border-top:3px solid #B68F34}
+  .mob-menu-card--5{background:linear-gradient(145deg,#F2F6F5,#DCE6E4);border-top:3px solid #2A5C5A}
+  .mob-menu-card--6{background:linear-gradient(145deg,#EEF7FA,#D6EAF2);border-top:3px solid #0F766E}
+  .mob-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:10px}
+  .mob-card-num{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--teal-deep);background:rgba(255,255,255,.78);padding:2px 8px;border-radius:6px;border:1px solid rgba(11,59,58,.1)}
+  .mob-card-ico{width:28px;height:28px;border-radius:9px;background:rgba(11,59,58,.08);display:inline-flex;align-items:center;justify-content:center;color:var(--teal-deep)}
+  .mob-card-title{font-size:13.5px;font-weight:800;color:var(--teal-deep);line-height:1.32;margin-bottom:8px}
+  .mob-card-meta{font-size:10.5px;font-weight:700;color:var(--teal);margin-top:auto}
+  .mob-sub-view{display:none}
+  .mob-sub-view.active{display:block}
+  .mob-main-view.hidden{display:none}
+  .mob-back-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(11,110,106,.24);background:#F1FAF8;color:var(--teal-deep);font-family:var(--font);font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:14px}
+  .mob-sub-hero{background:linear-gradient(145deg,#0B3B3A 0%,#0E5C58 100%);color:#fff;padding:16px;border-radius:16px;margin-bottom:14px;border-left:4px solid var(--cyan)}
+  .mob-sub-kicker{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--cyan);text-transform:uppercase;display:block;margin-bottom:5px}
+  .mob-sub-title{font-size:19px;font-weight:800;margin:0 0 6px}
+  .mob-sub-desc{font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.84);margin:0}
+  .mob-sub-list{display:flex;flex-direction:column;gap:10px}
+  .mob-sub-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 14px;background:linear-gradient(135deg,#F6FCFA 0%,#E7F6F1 100%);border:1px solid rgba(11,110,106,.16);border-radius:14px;color:var(--teal-deep)}
+  .mob-sub-item-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .mob-sub-num{width:30px;height:30px;border-radius:9px;background:var(--teal-deep);color:var(--cyan);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mob-sub-name{font-size:13.5px;font-weight:700;color:var(--teal-deep)}
+  .mob-sub-go{width:30px;height:30px;border-radius:50%;background:rgba(11,110,106,.45);color:rgba(255,255,255,.85);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mob-dr-foot{padding:12px 16px 16px;border-top:1px solid rgba(11,110,106,.1);text-align:center;font-size:11px;color:var(--teal-soft);background:#F8FCFB;border-radius:0 0 24px 24px}
 
-  @keyframes mobFadeSlide {
-    from { opacity: 0; transform: translateX(14px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  .mob-back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(11,110,106,.24);
-    background: #F1FAF8;
-    color: var(--teal-deep);
-    font-family: var(--font);
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.2;
-    cursor: pointer;
-    margin-bottom: 14px;
-    transition: background .2s ease;
-  }
-  .mob-back-btn:active { background: #DCF2EC; }
-
-  .mob-sub-hero {
-    background: linear-gradient(145deg, #0B3B3A 0%, #0E5C58 100%);
-    color: #fff;
-    padding: 16px 16px 15px;
-    border-radius: 16px;
-    margin-bottom: 14px;
-    border-left: 4px solid var(--cyan);
-    box-shadow: 0 8px 20px rgba(11,59,58,.18);
-  }
-  .mob-sub-kicker {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    line-height: 1.25;
-    color: var(--cyan);
-    text-transform: uppercase;
-    margin-bottom: 5px;
-    display: block;
-  }
-  .mob-sub-title {
-    font-size: 19px;
-    font-weight: 800;
-    margin: 0 0 6px;
-    line-height: 1.25;
-    word-spacing:.12em;
-  }
-  .mob-sub-desc {
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: rgba(255,255,255,.84);
-    margin: 0;
-    text-align: left;
-    word-spacing:.06em;
-  }
-
-  .mob-sub-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .mob-sub-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 56px;
-    padding: 12px 14px;
-    background: linear-gradient(135deg, #F6FCFA 0%, #E7F6F1 100%);
-    border: 1px solid rgba(11,110,106,.16);
-    border-radius: 14px;
-    text-decoration: none;
-    color: var(--teal-deep);
-    box-shadow: 0 3px 10px rgba(11,59,58,.05);
-    cursor: default;
-    user-select: none;
-  }
-  .mob-sub-item.is-current {
-    background: linear-gradient(135deg, #0B3B3A 0%, #0E5C58 100%);
-    border-color: var(--cyan);
-    color: #fff;
-  }
-  .mob-sub-item.is-current .mob-sub-num {
-    background: rgba(129,246,239,.2);
-    color: var(--cyan);
-  }
-  .mob-sub-item.is-current .mob-sub-name {
-    color: #fff;
-  }
-  .mob-sub-item.is-current .mob-sub-go {
-    background: var(--cyan);
-    color: var(--teal-deep);
-  }
-  .mob-sub-item-left {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-    flex: 1;
-  }
-  .mob-sub-num {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: var(--teal-deep);
-    color: var(--cyan);
-    font-size: 11.5px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-  .mob-sub-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--teal-deep);
-    line-height: 1.38;
-    overflow-wrap: break-word;
-    word-spacing:.12em;
-  }
-  .mob-sub-go {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: rgba(11,110,106,.45);
-    color: rgba(255,255,255,.85);
-    font-size: 13px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .mob-dr-foot {
-    padding: 12px 16px 16px;
-    border-top: 1px solid rgba(11,110,106,.1);
-    text-align: center;
-    font-size: 11px;
-    line-height: 1.4;
-    color: var(--teal-soft);
-    background: #F8FCFB;
-    border-radius: 0 0 24px 24px;
-  }
-
-  .overlay-menu { display: none !important; }
+  .page-shell{width:100% !important}
+  .masthead,.band-identity,.rationale-cols,.band-horizon{grid-template-columns:1fr !important;gap:24px !important}
+  .masthead-main,.masthead-aside,.band-identity,.band-rationale,.band-bounds,.band-standards,.band-horizon{padding:28px 18px !important}
+  .masthead-main{border-right:none !important;border-bottom:1px solid rgba(129,246,239,.18)}
+  .masthead-main h1{font-size:28px !important}
+  .chapter-strip{position:relative !important;grid-template-columns:repeat(2,1fr) !important}
+  .folio-grid,.bounds-grid{grid-template-columns:1fr !important}
+  .bound-cell{border-right:none !important;border-bottom:1px solid var(--line)}
+  .bound-cell:last-child{border-bottom:none}
+  .std-table,.std-table thead,.std-table tbody,.std-table tr,.std-table td{display:block;width:100%}
+  .std-table thead{display:none}
+  .std-table td{width:auto !important;padding:12px 16px !important}
+  .footer-main{padding:28px 18px 20px !important}
+  .footer-main .row{flex-direction:column !important;gap:18px !important}
+  .footer-ctas{width:100% !important;min-width:0 !important;flex-direction:row !important}
+  .cta-primary,.cta-secondary{flex:1;padding:12px 14px !important;font-size:13.5px !important}
+  .footer-cols{padding:24px 18px !important;grid-template-columns:1fr !important;gap:20px !important}
+  .footer-bottom{padding:16px 18px !important;flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
+  .footer-rule{display:none !important}
 }
 </style>
 </head>
@@ -741,16 +289,16 @@ body.menu-locked #container{overflow:hidden}
   <div id="wrapper">
     <div id="content">
 
-      <!-- ============ HEADER & OVERLAY ============ -->
-      <div class="slide" data-slide>
+      <!-- TOP BAR + OVERLAY DAFTAR ISI (IDENTITAS LOGO & ANIMASI TETAP) -->
+      <div class="top-stage" data-slide>
         <div class="hero-dim">
           <header class="site-header">
-            <a class="logo-pill" href="#" data-nav="Beranda">
+            <a class="logo-pill" href="index.html" data-nav="Beranda">
               <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK" loading="eager" fetchpriority="high" decoding="sync">
               <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru (1).png" alt="INFOTRINK" loading="eager" fetchpriority="high" decoding="sync">
             </a>
             <nav class="site-nav" aria-label="Navigasi utama">
-              <a class="nav-link" href="#" data-nav="Beranda">Beranda</a>
+              <a class="nav-link" href="index.html" data-nav="Beranda">Beranda</a>
               <a class="nav-link on" href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a>
               <a class="nav-link" href="#" data-nav="Ruang Gagasan">Ruang Gagasan</a>
               <a class="nav-link" href="#" data-nav="Arah &amp; Inovasi">Arah &amp; Inovasi</a>
@@ -758,21 +306,275 @@ body.menu-locked #container{overflow:hidden}
               <a class="nav-link" href="#" data-nav="Media Digital">Media Digital</a>
             </nav>
             <button type="button" class="mob-menu-toggle" id="mobMenuOpen" aria-label="Buka daftar isi menu" aria-controls="mobDrawer" aria-expanded="false">
-              <span></span>
-              <span></span>
-              <span></span>
+              <span></span><span></span><span></span>
             </button>
           </header>
         </div>
-
         <div class="overlays" data-overlays></div>
       </div>
+
+      <!-- KONTEN PROFIL SINGKAT (DESAIN BARU EDITORIAL BROADSHEET) -->
+      <div class="page-shell">
+
+        <section class="masthead">
+          <div class="masthead-main">
+            <div class="crumb">
+              <span>Tentang <span translate="no">INFOTRINK</span></span>
+              <span class="sep">/</span>
+              <span>Profil Singkat</span>
+            </div>
+            <h1>Lembar Induk Identitas &amp; Maksud <span translate="no">INFOTRINK</span></h1>
+            <p class="lead">Halaman ini merangkum kedudukan dasar <span translate="no">INFOTRINK</span> sebagai ruang dokumentasi lintas topik: bagaimana sebuah gagasan dicatat sejak fase perintisan, batas peran yang dijaga agar tidak tumpang tindih dengan otoritas resmi, serta aturan penyuntingan yang menjaga kesinambungan rujukan.</p>
+          </div>
+          <aside class="masthead-aside" aria-label="Metadata dokumen">
+            <div>
+              <div class="doc-code">Lembar Rujukan • 01</div>
+              <ul class="meta-list">
+                <li><span class="k">Jenis Wadah</span><span class="v">Indeks Dokumentasi &amp; Kajian</span></li>
+                <li><span class="k">Jaringan Terkait</span><span class="v">JRI MUNAWAR GROUP</span></li>
+                <li><span class="k">Fokus Utama</span><span class="v">Kronologi, Konteks &amp; Revisi</span></li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+
+        <nav class="chapter-strip" aria-label="Daftar bab Profil Singkat">
+          <a class="ch-link" href="#bab-identitas"><span class="num">BAB 01</span><span class="lbl">Profil Singkat</span></a>
+          <a class="ch-link" href="#bab-alasan"><span class="num">BAB 02</span><span class="lbl">Alasan Pembentukan</span></a>
+          <a class="ch-link" href="#bab-batas"><span class="num">BAB 03</span><span class="lbl">Batas Tanggung Jawab</span></a>
+          <a class="ch-link" href="#bab-standar"><span class="num">BAB 04</span><span class="lbl">Standar Catatan</span></a>
+          <a class="ch-link" href="#bab-arah"><span class="num">BAB 05</span><span class="lbl">Arah Pembaruan</span></a>
+        </nav>
+
+        <section class="band-identity" id="bab-identitas">
+          <div>
+            <div class="chapter-tag">Bab 01 • Identitas</div>
+            <h2 class="chapter-title">Apa yang Diwakili <span translate="no">INFOTRINK</span></h2>
+            <p class="chapter-note">Disusun sebagai buku pegangan singkat sebelum membaca sub-menu kajian, rekam jejak, maupun kanal media.</p>
+          </div>
+          <div class="folio-grid">
+            <article class="folio-box">
+              <h3>Arsip Lintas Fase</h3>
+              <p>Menyimpan catatan dari titik gagasan, rancangan awal, uji lapangan, hingga penyesuaian struktur tanpa meratakan seluruhnya menjadi klaim seragam.</p>
+            </article>
+            <article class="folio-box">
+              <h3>Bahasa yang Terukur</h3>
+              <p>Memisahkan antara fakta yang terdokumentasi, hipotesis kerja, serta catatan evaluasi agar pembaca memahami tingkat kepastian tiap entri.</p>
+            </article>
+            <article class="folio-box">
+              <h3>Indeks Terhubung</h3>
+              <p>Menghubungkan lima jalur menu utama ke sub-topik yang jelas sehingga perpindahan antar-halaman tetap mengikuti urutan logis.</p>
+            </article>
+            <article class="folio-box">
+              <h3>Keterlacakan Waktu</h3>
+              <p>Menempatkan perubahan format, pembaruan tautan, dan koreksi redaksional dalam garis waktu yang dapat ditinjau ulang.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="band-rationale" id="bab-alasan">
+          <div class="band-head">
+            <div>
+              <div class="chapter-tag">Bab 02 • Latar Belakang</div>
+              <h2>Alasan Pembentukan Wadah Rujukan Ini</h2>
+            </div>
+            <div class="idx">02</div>
+          </div>
+          <div class="rationale-cols">
+            <div class="prose-stack">
+              <p>Dalam ekosistem informasi digital, catatan proses sering kali hilang begitu sebuah proyek memasuki tahap baru atau berpindah saluran. Akibatnya, pembaca hanya melihat hasil akhir tanpa mengetahui asumsi awal, hambatan teknis, maupun alasan di balik perubahan arah.</p>
+              <p><span translate="no">INFOTRINK</span> dibentuk untuk menutup celah tersebut dengan menyediakan satu titik rujukan yang merangkum perjalanan pemikiran dan dokumentasi secara runtut, tenang, dan mudah diaudit konteksnya.</p>
+            </div>
+            <aside class="aside-ledger">
+              <div class="tag">Catatan Redaksi</div>
+              <h3>Bukan Etalase Tunggal</h3>
+              <p>Halaman profil ini tidak dirancang sebagai brosur promosi satu arah. Setiap bagian menuntut kejelasan status: mana yang masih berupa rintisan, mana yang sedang dikelola, dan mana yang sekadar menjadi arsip pembanding.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="band-bounds" id="bab-batas">
+          <div class="band-head">
+            <div>
+              <div class="chapter-tag">Bab 03 • Batasan</div>
+              <h2>Batas Tanggung Jawab &amp; Kewenangan</h2>
+            </div>
+            <div class="idx">03</div>
+          </div>
+          <div class="bounds-grid">
+            <article class="bound-cell">
+              <span class="code">BATAS 01</span>
+              <h3>Bukan Otoritas Resmi</h3>
+              <p>Pencatatan di <span translate="no">INFOTRINK</span> tidak menggantikan penetapan hukum, keputusan administratif, maupun pernyataan resmi dari lembaga atau pihak terkait.</p>
+            </article>
+            <article class="bound-cell">
+              <span class="code">BATAS 02</span>
+              <h3>Rujukan Pendukung</h3>
+              <p>Ringkasan dan bagan di dalamnya berfungsi membantu orientasi awal; pemeriksaan akhir tetap merujuk pada dokumen sumber atau kanal aslinya.</p>
+            </article>
+            <article class="bound-cell">
+              <span class="code">BATAS 03</span>
+              <h3>Kejujuran Tahap</h3>
+              <p>Catatan percobaan, draf kajian, dan penyesuaian desain tidak disamarkan sebagai capaian final yang kebal terhadap revisi.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="band-standards" id="bab-standar">
+          <div class="band-head">
+            <div>
+              <div class="chapter-tag">Bab 04 • Tata Tulis</div>
+              <h2>Standar Catatan yang Diterapkan</h2>
+            </div>
+            <div class="idx">04</div>
+          </div>
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th>Unsur Standar</th>
+                <th>Sifat</th>
+                <th>Penerapan di Arsip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Riwayat Revisi Terbuka</td>
+                <td>Kronologis</td>
+                <td>Perubahan substansi maupun tata letak dicatat agar versi lama tidak terhapus tanpa jejak.</td>
+              </tr>
+              <tr>
+                <td>Status Tahap Eksplisit</td>
+                <td>Verifikatif</td>
+                <td>Setiap materi dibedakan antara rintisan, berjalan, dalam peninjauan, atau arsip rujukan.</td>
+              </tr>
+              <tr>
+                <td>Pemisahan Peran &amp; Hak</td>
+                <td>Proporsional</td>
+                <td>Kredit, batas keterlibatan, dan hak cipta pihak terkait ditempatkan secara terukur.</td>
+              </tr>
+              <tr>
+                <td>Tautan ke Sumber Asli</td>
+                <td>Auditabel</td>
+                <td>Rujukan eksternal diarahkan pada konteks aslinya bila memerlukan konfirmasi lebih lanjut.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="band-horizon" id="bab-arah">
+          <div class="horizon-copy">
+            <div class="chapter-tag">Bab 05 • Kesinambungan</div>
+            <h2>Arah Pembaruan Jangka Panjang</h2>
+            <p>Pembaruan di <span translate="no">INFOTRINK</span> diarahkan pada keterbacaan lintas perangkat, konsistensi istilah antar-halaman, serta perapian struktur sub-menu tanpa mengorbankan kecepatan muat maupun keutuhan identitas visual.</p>
+            <p>Setiap penambahan bab baru wajib mengikuti kerangka yang sama: jelas tujuannya, jelas batasnya, dan dapat disandingkan dengan catatan sebelumnya.</p>
+          </div>
+          <div class="horizon-stamp">
+            <div class="top">Ringkasan Profil</div>
+            <p class="big">Tertib Dicatat, Jelas Batasnya</p>
+            <p class="txt">Gunakan menu <strong>Tentang INFOTRINK</strong> di bilah atas atau drawer layar kecil untuk berpindah ke sub-topik lanjutan.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER (DIPERTAHANKAN) -->
+      <section class="sec-footer">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="footer-main">
+          <div class="footer-marquee">
+            <div class="fm-inner">
+              <span class="fm-group">
+                <span class="fm-item"><span class="fm-text">BERKEMBANG</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KETERAMPILAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KETEKUNAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KERJA KERAS</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KONSISTEN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KEMAJUAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KEBERHASILAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">PERJUANGAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">TEKAD</span><span class="fm-dot">•</span></span>
+              </span>
+              <span class="fm-group" aria-hidden="true">
+                <span class="fm-item"><span class="fm-text">BERKEMBANG</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KETERAMPILAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KETEKUNAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KERJA KERAS</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KONSISTEN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KEMAJUAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">KEBERHASILAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">PERJUANGAN</span><span class="fm-dot">•</span></span>
+                <span class="fm-item"><span class="fm-text">TEKAD</span><span class="fm-dot">•</span></span>
+              </span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="lead">
+              <h2>Indeks Catatan Siap Dibuka Kembali</h2>
+              <p>Setiap entri menyertakan tahap kesiapan dan tanggal pembaruan agar mudah disaring sesuai kebutuhan pembaca.</p>
+            </div>
+            <div class="footer-ctas">
+              <span class="cta-primary" aria-disabled="true">Telusuri</span>
+              <span class="cta-secondary" aria-disabled="true">Kenali <span translate="no">INFOTRINK</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <div class="footer-brand">
+              <img class="icon" src="ChatGPT Image Jul 17, 2026, 03_37_39 PM(1).png" alt="Logo INFOTRINK" loading="eager" decoding="sync">
+              <img class="text" src="Logo 3D Glossy INFOTRINK Kuning Biru (1).png" alt="INFOTRINK" loading="eager" decoding="sync">
+            </div>
+            <p class="footer-desc">Indeks dokumentasi yang merekam proses perancangan, uji coba, dan revisi lintas topik secara terbuka.</p>
+            <div class="footer-tags">
+              <span class="ftag ftag-m">Radar Informasi</span>
+              <span class="ftag ftag-p">Tata Kelola</span>
+              <span class="ftag ftag-pe">Ringkasan Publik</span>
+              <span class="ftag ftag-l">Jejaring Rujukan</span>
+            </div>
+          </div>
+          <div>
+            <h4>EKOSISTEM UTAMA</h4>
+            <ul>
+              <li><a href="index.html" data-nav="Beranda">Beranda</a></li>
+              <li><a href="#" data-nav="Tentang INFOTRINK">Tentang <span translate="no">INFOTRINK</span></a></li>
+              <li><a href="#" data-nav="Ruang Gagasan">Ruang Gagasan</a></li>
+              <li><a href="#" data-nav="Arah &amp; Inovasi">Arah &amp; Inovasi</a></li>
+              <li><a href="#" data-nav="Rekam Jejak">Rekam Jejak</a></li>
+              <li><a href="#" data-nav="Media Digital">Media Digital</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>KELOMPOK ARSIP</h4>
+            <ul>
+              <li><span class="footer-static">Radar Informasi</span></li>
+              <li><span class="footer-static">Tata Kelola</span></li>
+              <li><span class="footer-static">Ringkasan Publik</span></li>
+              <li><span class="footer-static">Jejaring Rujukan</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>STANDAR PENCATATAN</h4>
+            <ul>
+              <li><span class="footer-static">Riwayat Revisi Terbuka</span></li>
+              <li><span class="footer-static">Status Tahap Eksplisit</span></li>
+              <li><span class="footer-static">Pemisahan Peran &amp; Hak</span></li>
+              <li><span class="footer-static">Tautan ke Sumber Asli</span></li>
+              <li><span class="footer-static">Pengarsipan Berkelanjutan</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2026 <span translate="no">INFOTRINK</span>. Hak cipta dilindungi. Seluruh materi yang dipublikasikan merupakan hasil riset, kajian, pemikiran, dan dokumentasi yang dikelola secara terstruktur untuk kepentingan pengetahuan.</div>
+          <div class="footer-rule"></div>
+          <div class="footer-legal"><span>Syarat &amp; Ketentuan</span><span class="sep">•</span><span>Kebijakan Privasi</span></div>
+        </div>
+      </section>
 
     </div>
   </div>
 </main>
 
-<!-- ============ DRAWER MENU & SUB-MENU KHUSUS HP ============ -->
+<!-- DRAWER MENU & SUB-MENU KHUSUS HP (DIPERTAHANKAN) -->
 <div class="mob-drawer" id="mobDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Daftar Isi Menu INFOTRINK">
   <div class="mob-drawer-panel">
     <div class="mob-dr-head">
@@ -785,13 +587,11 @@ body.menu-locked #container{overflow:hidden}
       </div>
       <button type="button" class="mob-dr-close" id="mobMenuClose" aria-label="Tutup menu">✕</button>
     </div>
-
     <div class="mob-dr-body">
       <div class="mob-main-view" id="mobMainView">
         <p class="mob-menu-intro">Pilih salah satu menu di bawah ini untuk melihat daftar topik <span translate="no">INFOTRINK</span> secara terstruktur.</p>
         <div class="mob-menu-grid" id="mobMenuGrid"></div>
       </div>
-
       <div class="mob-sub-view" id="mobSubView">
         <button type="button" class="mob-back-btn" id="mobBackBtn">← Kembali ke Daftar Isi</button>
         <div class="mob-sub-hero">
@@ -802,60 +602,32 @@ body.menu-locked #container{overflow:hidden}
         <div class="mob-sub-list" id="mobSubList"></div>
       </div>
     </div>
-
-    <div class="mob-dr-foot">
-      © 2026 <span translate="no">INFOTRINK</span> • JRI MUNAWAR GROUP
-    </div>
+    <div class="mob-dr-foot">© 2026 <span translate="no">INFOTRINK</span> • JRI MUNAWAR GROUP</div>
   </div>
 </div>
 
 <script>
 (function(){
 "use strict";
-
-var CURRENT_SECTION = "Tentang INFOTRINK";
-var CURRENT_PAGE = "Mengenal INFOTRINK";
-
 var $ = function(s,c){ return (c||document).querySelector(s); };
 var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
-function esc(s){
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function brand(s){
-  var normalized = String(s)
-    .replace(/([A-Za-z])INFOTRINK/g, "$1 INFOTRINK")
-    .replace(/INFOTRINK([A-Za-z])/g, "INFOTRINK $1")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  return esc(normalized).replace(/\bINFOTRINK\b/g, '<span translate="no">INFOTRINK</span>');
+  return esc(String(s).replace(/([A-Za-z])INFOTRINK/g,"$1 INFOTRINK").replace(/INFOTRINK([A-Za-z])/g,"INFOTRINK $1").replace(/\s{2,}/g," ").trim())
+    .replace(/\bINFOTRINK\b/g,'<span translate="no">INFOTRINK</span>');
 }
 
 var SUB_MENUS = {
-  "Tentang INFOTRINK":{
-    description:"Mengenal identitas dasar, latar belakang, tujuan, filosofi, serta visi dan arah perjalanan INFOTRINK.",
-    items:["Mengenal INFOTRINK","Latar Belakang","Tujuan dan Maksud","Filosofi INFOTRINK","Visi dan Arah"]
-  },
-  "Ruang Gagasan":{
-    description:"Pusat informasi, wawasan, pemikiran, karya kreasi, serta materi pengetahuan dan pembelajaran.",
-    items:["Informasi dan Penjelasan","Wawasan dan Pemahaman","Ide dan Pemikiran","Karya dan Kreasi","Pengetahuan dan Pembelajaran"]
-  },
-  "Arah & Inovasi":{
-    description:"Inisiatif penguatan identitas, ekosistem digital, kreativitas, bidang garapan, dan rencana pengembangan.",
-    items:["Pengembangan Identitas","Pengembangan Digital","Pengembangan Kreativitas","Pengembangan Bidang","Rencana Pengembangan"]
-  },
-  "Rekam Jejak":{
-    description:"Rekam jejak dari awal pembentukan, perjalanan, pencapaian perkembangan, hingga tonggak penting.",
-    items:["Awal Pembentukan","Perjalanan INFOTRINK","Pencapaian Perkembangan","Tonggak Perjalanan"]
-  },
-  "Media Digital":{
-    description:"Direktori kanal digital yang terhubung dalam ekosistem media sosial, pembangunan, dan karya.",
-    items:["Media Sosial","Media Pembangunan","Media Karya"]
-  }
+  "Tentang INFOTRINK":{ description:"Ringkasan dasar, alasan pembentukan, dan batas peran arsip INFOTRINK.", items:["Profil Singkat","Alasan Pembentukan","Batas Tanggung Jawab","Standar Catatan","Arah Pembaruan"] },
+  "Ruang Gagasan":{ description:"Kumpulan materi kajian, catatan lapangan, dan bahan belajar.", items:["Ringkasan Materi","Catatan Lapangan","Kerangka Analisis","Kumpulan Naskah","Bahan Pembelajaran"] },
+  "Arah & Inovasi":{ description:"Penyesuaian format, alur indeks, dan eksperimen penyajian.", items:["Konsistensi Identitas","Kesiapan Kanal","Eksperimen Format","Pemetaan Topik","Agenda Berikutnya"] },
+  "Rekam Jejak":{ description:"Urutan waktu sejak perintisan hingga revisi terakhir.", items:["Titik Mula","Catatan Iterasi","Hasil Evaluasi","Perubahan Penting"] },
+  "Media Digital":{ description:"Daftar tautan rujukan dan saluran pembaruan yang terhubung.", items:["Saluran Sosial","Dokumentasi Proyek","Publikasi Karya"] }
 };
 
 var MOB_MENUS = [
   { key:"Beranda", label:"Beranda", meta:"Halaman Utama", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>' },
-  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"Halaman Aktif →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' },
+  { key:"Tentang INFOTRINK", label:"Tentang INFOTRINK", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' },
   { key:"Ruang Gagasan", label:"Ruang Gagasan", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
   { key:"Arah & Inovasi", label:"Arah & Inovasi", meta:"5 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>' },
   { key:"Rekam Jejak", label:"Rekam Jejak", meta:"4 Sub-menu →", icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
@@ -863,10 +635,8 @@ var MOB_MENUS = [
 ];
 
 var NAV_X = { "Tentang INFOTRINK":640, "Ruang Gagasan":775, "Arah & Inovasi":935, "Rekam Jejak":1075, "Media Digital":1175 };
-var OV_LEFT = 60;
-var OV_TOP = 124;
-
-var state = { activeMenu:null, lastActiveMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0, layoutFrame:0 };
+var OV_LEFT = 60, OV_TOP = 124;
+var state = { activeMenu:null, scale:0, navPositions:{}, autoRO:null, measureRaf:0, layoutFrame:0, highlightTimer:null };
 
 function renderOverlays(){
   var host = $("[data-overlays]"); if(!host) return;
@@ -875,22 +645,14 @@ function renderOverlays(){
     var data = SUB_MENUS[menu];
     var x = NAV_X[menu] || 910;
     var path = "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP;
-    var cards = "";
-    var total = data.items.length;
+    var cards = "", total = data.items.length;
     for(var i=0;i<total;i++){
-      var itemTitle = data.items[i];
-      var isCurrent = (menu === CURRENT_SECTION && itemTitle === CURRENT_PAGE);
-      var openDelay = (1.88 + i*0.05).toFixed(2);
-      var closeDelay = ((total - 1 - i)*0.03).toFixed(2);
-      cards += '<div class="ov-card'+(isCurrent ? ' is-current' : '')+'" style="--do:'+openDelay+'s;--dc:'+closeDelay+'s">'
-        + '<div>'
-        + '<div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
-        + '<div class="ov-title">'+brand(itemTitle)+'</div>'
-        + '</div>'
-        + '<span class="ov-status" aria-disabled="true">'+(isCurrent ? 'Halaman Ini' : 'Tersedia di Arsip')+'</span>'
-        + '</div>';
+      cards += '<div class="ov-card" style="--do:'+(1.88+i*0.05).toFixed(2)+'s;--dc:'+((total-1-i)*0.03).toFixed(2)+'s">'
+        + '<div><div class="ov-card-top"><span class="ov-num">'+String(i+1).padStart(2,"0")+'</span></div>'
+        + '<div class="ov-title">'+brand(data.items[i])+'</div></div>'
+        + '<span class="ov-status" aria-disabled="true">Tersedia di Arsip</span></div>';
     }
-    var xd = (1.88 + (total-1)*0.05 + 0.28).toFixed(2);
+    var xd = (1.88+(total-1)*0.05+0.28).toFixed(2);
     html += '<div class="overlay-menu" data-menu="'+esc(menu)+'" style="--xd:'+xd+'s">'
       + '<svg class="ov-svg" width="1280" height="720" aria-hidden="true">'
       + '<circle class="ov-dot-start" cx="'+x+'" cy="78" r="5"></circle>'
@@ -899,14 +661,9 @@ function renderOverlays(){
       + '<circle class="ov-halo" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="16"></circle>'
       + '<circle class="ov-ring" cx="'+OV_LEFT+'" cy="'+OV_TOP+'" r="9"></circle>'
       + '<path class="ov-bead" d="M '+OV_LEFT+' '+(OV_TOP-6.5)+' L '+(OV_LEFT+6.5)+' '+OV_TOP+' L '+OV_LEFT+' '+(OV_TOP+6.5)+' L '+(OV_LEFT-6.5)+' '+OV_TOP+' Z"></path>'
-      + '</svg>'
-      + '<div class="ov-box">'
-      + '<div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+brand(data.description)+'</p></div>'
-      + '<div class="ov-divider"></div>'
-      + '<div class="ov-cards">'+cards+'</div>'
-      + '</div>'
-      + '<button type="button" class="ov-x" data-close aria-label="Tutup daftar isi">\u2715</button>'
-      + '</div>';
+      + '</svg><div class="ov-box"><div class="ov-head"><h2 class="ov-h2">'+brand(menu)+'</h2><p class="ov-desc">'+brand(data.description)+'</p></div>'
+      + '<div class="ov-divider"></div><div class="ov-cards">'+cards+'</div></div>'
+      + '<button type="button" class="ov-x" data-close aria-label="Tutup daftar isi">✕</button></div>';
   }
   host.innerHTML = html;
 }
@@ -916,283 +673,136 @@ function renderMobileMenuGrid(){
   var html = "";
   for(var i=0;i<MOB_MENUS.length;i++){
     var m = MOB_MENUS[i];
-    var num = String(i+1).padStart(2,"0");
     html += '<button type="button" class="mob-menu-card mob-menu-card--'+(i+1)+'" data-mob-nav="'+esc(m.key)+'">'
-      + '<div class="mob-card-top">'
-      + '<span class="mob-card-num">'+num+'</span>'
-      + '<span class="mob-card-ico">'+m.icon+'</span>'
-      + '</div>'
-      + '<div class="mob-card-title">'+brand(m.label)+'</div>'
-      + '<div class="mob-card-meta">'+esc(m.meta)+'</div>'
-      + '</button>';
+      + '<div class="mob-card-top"><span class="mob-card-num">'+String(i+1).padStart(2,"0")+'</span><span class="mob-card-ico">'+m.icon+'</span></div>'
+      + '<div class="mob-card-title">'+brand(m.label)+'</div><div class="mob-card-meta">'+esc(m.meta)+'</div></button>';
   }
   grid.innerHTML = html;
 }
 
 function showMobMainView(){
-  var mainView = $("#mobMainView");
-  var subView = $("#mobSubView");
-  var eyebrow = $("#mobDrEyebrow");
-  var title = $("#mobDrTitle");
-  if(mainView) mainView.classList.remove("hidden");
-  if(subView) subView.classList.remove("active");
-  if(eyebrow) eyebrow.textContent = "NAVIGASI UTAMA";
-  if(title) title.innerHTML = 'Daftar Isi <span translate="no">INFOTRINK</span>';
+  $("#mobMainView").classList.remove("hidden");
+  $("#mobSubView").classList.remove("active");
+  $("#mobDrEyebrow").textContent = "NAVIGASI UTAMA";
+  $("#mobDrTitle").innerHTML = 'Daftar Isi <span translate="no">INFOTRINK</span>';
 }
 
 function showMobSubView(menuKey){
   var data = SUB_MENUS[menuKey];
-  if(!data){ closeMobDrawer(); goBeranda(); return; }
-  var mainView = $("#mobMainView");
-  var subView = $("#mobSubView");
-  var eyebrow = $("#mobDrEyebrow");
-  var title = $("#mobDrTitle");
-  var subTitle = $("#mobSubTitle");
-  var subDesc = $("#mobSubDesc");
-  var subKicker = $("#mobSubKicker");
-  var subList = $("#mobSubList");
-
-  if(eyebrow) eyebrow.textContent = "SUB-MENU";
-  if(title) title.innerHTML = brand(menuKey);
-  if(subKicker) subKicker.textContent = data.items.length + " TOPIK TERSEDIA";
-  if(subTitle) subTitle.innerHTML = brand(menuKey);
-  if(subDesc) subDesc.innerHTML = brand(data.description);
-
+  if(!data){ closeMobDrawer(); return; }
+  $("#mobDrEyebrow").textContent = "SUB-MENU";
+  $("#mobDrTitle").innerHTML = brand(menuKey);
+  $("#mobSubKicker").textContent = data.items.length + " TOPIK TERSEDIA";
+  $("#mobSubTitle").innerHTML = brand(menuKey);
+  $("#mobSubDesc").innerHTML = brand(data.description);
   var html = "";
   for(var i=0;i<data.items.length;i++){
-    var itemTitle = data.items[i];
-    var isCurrent = (menuKey === CURRENT_SECTION && itemTitle === CURRENT_PAGE);
-    html += '<div class="mob-sub-item'+(isCurrent ? ' is-current' : '')+'" aria-disabled="true">'
-      + '<span class="mob-sub-item-left">'
-      + '<span class="mob-sub-num">'+String(i+1).padStart(2,"0")+'</span>'
-      + '<span class="mob-sub-name">'+brand(itemTitle)+'</span>'
-      + '</span>'
-      + '<span class="mob-sub-go">'+(isCurrent ? '✓' : '•')+'</span>'
-      + '</div>';
+    html += '<div class="mob-sub-item" aria-disabled="true"><span class="mob-sub-item-left"><span class="mob-sub-num">'+String(i+1).padStart(2,"0")+'</span><span class="mob-sub-name">'+brand(data.items[i])+'</span></span><span class="mob-sub-go">•</span></div>';
   }
-  if(subList) subList.innerHTML = html;
-
-  if(mainView) mainView.classList.add("hidden");
-  if(subView){
-    subView.classList.remove("active");
-    void subView.offsetWidth;
-    subView.classList.add("active");
-  }
-  var panel = $(".mob-drawer-panel");
-  if(panel) panel.scrollTop = 0;
+  $("#mobSubList").innerHTML = html;
+  $("#mobMainView").classList.add("hidden");
+  $("#mobSubView").classList.add("active");
 }
 
 function openMobDrawer(targetMenu){
-  var drawer = $("#mobDrawer");
-  var toggle = $("#mobMenuOpen");
-  if(!drawer) return;
-  if(targetMenu && SUB_MENUS[targetMenu]){
-    showMobSubView(targetMenu);
-  } else {
-    showMobMainView();
-  }
-  drawer.classList.add("open");
-  drawer.setAttribute("aria-hidden", "false");
-  if(toggle) toggle.setAttribute("aria-expanded", "true");
+  if(targetMenu && SUB_MENUS[targetMenu]) showMobSubView(targetMenu); else showMobMainView();
+  $("#mobDrawer").classList.add("open");
+  $("#mobDrawer").setAttribute("aria-hidden","false");
+  $("#mobMenuOpen").setAttribute("aria-expanded","true");
   document.body.classList.add("mob-drawer-open");
 }
-
 function closeMobDrawer(){
-  var drawer = $("#mobDrawer");
-  var toggle = $("#mobMenuOpen");
-  if(!drawer) return;
-  drawer.classList.remove("open");
-  drawer.setAttribute("aria-hidden", "true");
-  if(toggle) toggle.setAttribute("aria-expanded", "false");
+  $("#mobDrawer").classList.remove("open");
+  $("#mobDrawer").setAttribute("aria-hidden","true");
+  $("#mobMenuOpen").setAttribute("aria-expanded","false");
   document.body.classList.remove("mob-drawer-open");
 }
 
-function updateScale(){
-  if(window.innerWidth <= 768) return;
-  var el = $("#container"); if(!el) return;
-  state.scale = Math.max(el.clientWidth/1280, 0.5);
-}
-function applyZoom(){
-  if(window.innerWidth <= 768) return;
-  var c = $("#content"); if(c && state.scale>0) c.style.zoom = state.scale;
-}
-function measureContentHeight(){
-  if(window.innerWidth <= 768) return;
-  var c = $("#content");
-  var el = $("#container");
-  if(!c || !el) return;
-  var minH = Math.ceil(el.clientHeight);
-  var h = Math.max(Math.ceil(c.scrollHeight * state.scale), minH);
-  var w = $("#wrapper");
-  if(w) w.style.height = h + "px";
-}
-function setupAutoMeasure(){
-  if(window.innerWidth <= 768 || !window.ResizeObserver || state.autoRO) return;
-  var contentEl = $("#content"); if(!contentEl) return;
-  state.autoRO = new ResizeObserver(function(){
-    if(window.innerWidth <= 768) return;
-    if(state.measureRaf) cancelAnimationFrame(state.measureRaf);
-    state.measureRaf = requestAnimationFrame(function(){
-      state.measureRaf = 0;
-      measureContentHeight();
-      measureNavPositions();
-    });
-  });
-  state.autoRO.observe(contentEl);
-}
+function updateScale(){ if(window.innerWidth<=768) return; var el=$("#container"); if(el) state.scale=Math.max(el.clientWidth/1280,0.5); }
+function applyZoom(){ if(window.innerWidth<=768) return; var c=$("#content"); if(c && state.scale>0) c.style.zoom=state.scale; }
+function measureContentHeight(){ if(window.innerWidth<=768) return; var c=$("#content"), w=$("#wrapper"); if(c&&w){ var h=Math.ceil(c.scrollHeight*state.scale); if(h>0) w.style.height=h+"px"; } }
 function measureNavPositions(){
-  if(window.innerWidth <= 768) return;
-  var slide = $("[data-slide]"); if(!slide) return;
-  var sr = slide.getBoundingClientRect();
-  var sc = sr.width/1280; if(sc===0) return;
-  var pos = {};
-  $$("[data-nav]", slide).forEach(function(el){
-    var nKey = el.getAttribute("data-nav");
-    if(nKey && nKey !== "Beranda"){
-      var r = el.getBoundingClientRect();
-      pos[nKey] = (r.left + r.width/2 - sr.left)/sc;
-    }
+  if(window.innerWidth<=768) return;
+  var slide=$("[data-slide]"); if(!slide) return;
+  var sr=slide.getBoundingClientRect(), sc=sr.width/1280; if(!sc) return;
+  var pos={};
+  $$("[data-nav]",slide).forEach(function(el){
+    var k=el.getAttribute("data-nav");
+    if(k && k!=="Beranda"){ var r=el.getBoundingClientRect(); pos[k]=(r.left+r.width/2-sr.left)/sc; }
   });
-  state.navPositions = pos;
-  updateOverlayPositions();
-}
-function updateOverlayPositions(){
-  if(window.innerWidth <= 768) return;
-  var slide = $("[data-slide]"); if(!slide) return;
-  $$(".overlay-menu", slide).forEach(function(ov){
-    var key = ov.getAttribute("data-menu");
-    var x = (state.navPositions[key]!=null) ? state.navPositions[key] : (NAV_X[key] || 910);
-    var path = ov.querySelector(".ov-line"); if(path) path.setAttribute("d", "M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP);
-    var dot = ov.querySelector(".ov-dot-start"); if(dot) dot.setAttribute("cx", x);
+  state.navPositions=pos;
+  $$(".overlay-menu",slide).forEach(function(ov){
+    var k=ov.getAttribute("data-menu"), x=(state.navPositions[k]!=null)?state.navPositions[k]:(NAV_X[k]||910);
+    var p=ov.querySelector("path"); if(p) p.setAttribute("d","M "+x+" 78 L "+x+" "+OV_TOP+" L "+OV_LEFT+" "+OV_TOP);
+    var d=ov.querySelector(".ov-dot-start"); if(d) d.setAttribute("cx",x);
   });
 }
-
-function getOverlay(slide, item){
-  var list = $$(".overlay-menu", slide);
-  for(var i=0;i<list.length;i++){ if(list[i].getAttribute("data-menu")===item) return list[i]; }
-  return null;
+function getOverlay(slide,item){ var list=$$(".overlay-menu",slide); for(var i=0;i<list.length;i++) if(list[i].getAttribute("data-menu")===item) return list[i]; return null; }
+function updateNavHighlight(){
+  $$(".nav-link").forEach(function(l){
+    var item=l.getAttribute("data-nav");
+    var on=state.activeMenu?(state.activeMenu===item):(item==="Tentang INFOTRINK");
+    l.classList.toggle("on",on);
+  });
 }
-var NAV_AFTER_CLOSE_MS = 1600;
-var navHighlightTimer = null;
-function scheduleNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = setTimeout(updateNavHighlight, NAV_AFTER_CLOSE_MS); }
-function cancelNavHighlight(){ clearTimeout(navHighlightTimer); navHighlightTimer = null; }
 function openMenu(item){
-  if(window.innerWidth <= 768){ openMobDrawer(item); return; }
-  var slide = $("[data-slide]"); if(!slide) return;
-  if(state.activeMenu === item){ closeMenu(); return; }
-  if(state.activeMenu){ var old = getOverlay(slide, state.activeMenu); if(old) old.classList.remove("open"); }
+  if(window.innerWidth<=768){ openMobDrawer(item); return; }
+  var slide=$("[data-slide]"); if(!slide) return;
+  if(state.activeMenu===item){ closeMenu(); return; }
+  if(state.activeMenu){ var old=getOverlay(slide,state.activeMenu); if(old) old.classList.remove("open"); }
   measureNavPositions();
-  state.activeMenu = item; state.lastActiveMenu = item;
-  var ov = getOverlay(slide, item); if(ov) ov.classList.add("open");
+  state.activeMenu=item;
+  var ov=getOverlay(slide,item); if(ov) ov.classList.add("open");
   slide.classList.add("menu-open");
   document.body.classList.add("menu-locked");
-  cancelNavHighlight(); updateNavHighlight();
+  clearTimeout(state.highlightTimer);
+  updateNavHighlight();
 }
 function closeMenu(){
   if(!state.activeMenu) return;
-  var slide = $("[data-slide]");
-  if(slide){
-    var ov = getOverlay(slide, state.activeMenu); if(ov) ov.classList.remove("open");
-    slide.classList.remove("menu-open");
-  }
+  var slide=$("[data-slide]");
+  if(slide){ var ov=getOverlay(slide,state.activeMenu); if(ov) ov.classList.remove("open"); slide.classList.remove("menu-open"); }
   document.body.classList.remove("menu-locked");
-  state.activeMenu = null;
-  scheduleNavHighlight();
+  state.activeMenu=null;
+  clearTimeout(state.highlightTimer);
+  state.highlightTimer=setTimeout(updateNavHighlight,1600);
 }
 
-function goBeranda(){
-  if(state.activeMenu) closeMenu();
-  if(window.innerWidth <= 768){
-    closeMobDrawer();
-    window.scrollTo({top:0, behavior:"smooth"});
-  } else {
-    var c = $("#container"); if(c) c.scrollTop = 0;
-  }
-}
-function updateNavHighlight(){
-  $$(".nav-link").forEach(function(l){
-    var item = l.getAttribute("data-nav");
-    var on = state.activeMenu ? (state.activeMenu===item) : (item===CURRENT_SECTION);
-    l.classList.toggle("on", on);
+function setupAutoMeasure(){
+  if(window.innerWidth<=768 || !window.ResizeObserver || state.autoRO) return;
+  var el=$("#content"); if(!el) return;
+  state.autoRO=new ResizeObserver(function(){
+    if(state.measureRaf) cancelAnimationFrame(state.measureRaf);
+    state.measureRaf=requestAnimationFrame(function(){ state.measureRaf=0; measureContentHeight(); measureNavPositions(); });
   });
+  state.autoRO.observe(el);
 }
 
-function onClick(e){
-  if(e.target.closest("#mobMenuOpen")){
-    e.preventDefault();
-    openMobDrawer();
-    return;
-  }
-  if(e.target.closest("#mobMenuClose")){
-    e.preventDefault();
-    closeMobDrawer();
-    return;
-  }
-  if(e.target.closest("#mobBackBtn")){
-    e.preventDefault();
-    showMobMainView();
-    return;
-  }
-  var mobNavBtn = e.target.closest("[data-mob-nav]");
-  if(mobNavBtn){
-    e.preventDefault();
-    var mKey = mobNavBtn.getAttribute("data-mob-nav");
-    if(mKey === "Beranda") goBeranda(); else showMobSubView(mKey);
-    return;
-  }
-  if(e.target.id === "mobDrawer"){
-    closeMobDrawer();
-    return;
-  }
-
-  var navEl = e.target.closest("[data-nav]");
-  if(navEl){
-    e.preventDefault();
-    var item = navEl.getAttribute("data-nav");
-    if(item === "Beranda") goBeranda(); else openMenu(item);
-    return;
-  }
+document.addEventListener("click",function(e){
+  if(e.target.closest("#mobMenuOpen")){ e.preventDefault(); openMobDrawer(); return; }
+  if(e.target.closest("#mobMenuClose")){ e.preventDefault(); closeMobDrawer(); return; }
+  if(e.target.closest("#mobBackBtn")){ e.preventDefault(); showMobMainView(); return; }
+  var mobNav=e.target.closest("[data-mob-nav]");
+  if(mobNav){ e.preventDefault(); var k=mobNav.getAttribute("data-mob-nav"); if(k==="Beranda") window.location.href="index.html"; else showMobSubView(k); return; }
+  if(e.target.id==="mobDrawer"){ closeMobDrawer(); return; }
+  var navEl=e.target.closest("[data-nav]");
+  if(navEl){ e.preventDefault(); var item=navEl.getAttribute("data-nav"); if(item==="Beranda") window.location.href="index.html"; else openMenu(item); return; }
   if(e.target.closest("[data-close]")){ e.preventDefault(); closeMenu(); return; }
-  var a = e.target.closest('a[href="#"]');
-  if(a) e.preventDefault();
-}
-function onKeydown(e){
-  if(e.key === "Escape"){
-    closeMenu();
-    closeMobDrawer();
-  }
-}
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeMenu(); closeMobDrawer(); } });
 function onResize(){
-  if(window.innerWidth <= 768){
-    var c = $("#content"); if(c){ c.style.zoom = ""; c.style.transform = ""; }
-    var w = $("#wrapper"); if(w){ w.style.height = ""; }
-    return;
-  }
+  if(window.innerWidth<=768){ var c=$("#content"),w=$("#wrapper"); if(c) c.style.zoom=""; if(w) w.style.height=""; return; }
   closeMobDrawer();
   if(state.layoutFrame) return;
-  state.layoutFrame = requestAnimationFrame(function(){
-    state.layoutFrame = 0;
-    updateScale(); applyZoom(); measureContentHeight(); measureNavPositions();
-  });
+  state.layoutFrame=requestAnimationFrame(function(){ state.layoutFrame=0; updateScale(); applyZoom(); measureContentHeight(); measureNavPositions(); });
 }
+window.addEventListener("resize",onResize);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
 
-function init(){
-  renderOverlays();
-  renderMobileMenuGrid();
-  if(window.innerWidth > 768){
-    updateScale(); applyZoom();
-    requestAnimationFrame(function(){ measureContentHeight(); measureNavPositions(); });
-    setupAutoMeasure();
-  }
-  updateNavHighlight();
-  document.addEventListener("click", onClick);
-  document.addEventListener("keydown", onKeydown);
-  window.addEventListener("resize", onResize);
-  window.addEventListener("orientationchange", onResize);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
-}
-if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-else init();
+renderOverlays();
+renderMobileMenuGrid();
+updateNavHighlight();
+if(window.innerWidth>768){ updateScale(); applyZoom(); requestAnimationFrame(function(){ measureContentHeight(); measureNavPositions(); }); setupAutoMeasure(); }
 })();
 </script>
 <script src="proteksi-gambar.js" defer></script>
